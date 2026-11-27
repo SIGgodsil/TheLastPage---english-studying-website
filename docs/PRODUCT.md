@@ -120,6 +120,7 @@ Per page: 12–15 `message` + `narration` nodes in total, 1–2 `choice` nodes w
 - [x] Shadowing with pronunciation feedback via the Web Speech API (see `docs/TASK-SHADOWING.md`; voices pre-made with ElevenLabs)
 - [x] **The Last Page** screen: write an ending, get feedback, share it by link (see `docs/TASK-LAST-PAGE.md`)
 - [x] Daily streaks and daily missions (see `docs/TASK-STREAK.md`)
+- [ ] Story images: covers, scene pictures, photos sent in the chat, ambience, with no change to the app flow (see `docs/TASK-IMAGES.md`)
 - [ ] In-app waiting messages from characters
 - [x] Content: 10 A2 ghost stories converted to chat JSON, plus `content/stories.json`
 - [ ] Community page to read and vote on endings
