@@ -5,6 +5,8 @@
   "titleVi": "Cỗ quan tài trên thuyền",
   "level": "A2",
   "chatTitle": "Ngoc Tam 🌾",
+  "scene": { "src": "mosquito/rice-field", "alt": "Green rice fields and a small farmer's house." },
+  "mood": "water",
   "characters": {
     "ngocTam": {
       "name": "Ngoc Tam",
@@ -16,11 +18,13 @@
   },
   "vocab": {
     "farmer": {
+      "image": "mosquito/word-farmer",
       "en": "a person who grows food on the land",
       "vi": "nông dân",
       "ipa": "/ˈfɑːrmɚ/"
     },
     "field": {
+      "image": "mosquito/word-field",
       "en": "an area of land where farmers grow food",
       "vi": "cánh đồng; ruộng",
       "ipa": "/fiːld/"
@@ -159,6 +163,7 @@
     },
     {
       "id": "n6",
+      "image": { "src": "mosquito/coffin-boat", "alt": "A small boat carries a coffin down the river." },
       "type": "message",
       "from": "ngocTam",
       "text": "Her coffin is on the boat with me."
@@ -196,6 +201,7 @@
     },
     {
       "id": "end",
+      "image": "mosquito/old-man-mountain",
       "type": "cliffhanger",
       "from": "oldMan",
       "voice": true,

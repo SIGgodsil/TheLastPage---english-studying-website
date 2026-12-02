@@ -5,6 +5,8 @@
   "titleVi": "Giọt máu cuối cùng",
   "level": "A2",
   "chatTitle": "Ngoc Tam 🌾",
+  "scene": { "src": "mosquito/table-knife", "alt": "A small knife beside an oil lamp on the table." },
+  "mood": "lamp",
   "characters": {
     "ngocTam": {
       "name": "Ngoc Tam",

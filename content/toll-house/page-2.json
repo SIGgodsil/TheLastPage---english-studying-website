@@ -5,6 +5,8 @@
   "titleVi": "Tiếng bước chân (Nửa đêm)",
   "level": "A2",
   "chatTitle": "Toll-house night 🏚️",
+  "scene": { "src": "toll-house/stairs-dark", "alt": "Old stairs go up into the dark." },
+  "mood": "candle",
   "characters": {
     "jack": {
       "name": "Jack",
@@ -59,6 +61,7 @@
     },
     {
       "id": "n4",
+      "image": { "src": "toll-house/empty-room", "alt": "An empty room with a bed, a chair and a dark window." },
       "type": "message",
       "from": "jack",
       "text": "Every room is [[empty]]. Every window is closed.",
@@ -175,6 +178,7 @@
     },
     {
       "id": "end",
+      "image": "toll-house/kitchen-circle",
       "type": "cliffhanger",
       "from": "lester",
       "text": "I turned around. Nobody is behind me.",

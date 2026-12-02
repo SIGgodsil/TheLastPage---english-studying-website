@@ -1,0 +1,74 @@
+{
+  "cover": {
+    "file": "cover.svg",
+    "role": "cover"
+  },
+  "old-temple": {
+    "file": "old-temple.svg",
+    "role": "scene"
+  },
+  "old-man-door": {
+    "file": "old-man-door.svg",
+    "role": "scene"
+  },
+  "dark-hall": {
+    "file": "dark-hall.svg",
+    "role": "scene"
+  },
+  "big-doors": {
+    "file": "big-doors.svg",
+    "role": "scene"
+  },
+  "temple-fire": {
+    "file": "temple-fire.svg",
+    "role": "photo"
+  },
+  "messenger": {
+    "file": "messenger.svg",
+    "role": "photo"
+  },
+  "letter-seal": {
+    "file": "letter-seal.svg",
+    "role": "photo"
+  },
+  "word-temple": {
+    "file": "old-temple.svg",
+    "role": "word",
+    "crop": [
+      0.25,
+      0.05,
+      0.6,
+      0.9
+    ]
+  },
+  "word-burn": {
+    "file": "temple-fire.svg",
+    "role": "word",
+    "crop": [
+      0.2,
+      0.2,
+      0.6,
+      0.8
+    ]
+  },
+  "word-court": {
+    "file": "dark-hall.svg",
+    "role": "word",
+    "crop": [
+      0.2,
+      0,
+      0.667,
+      1
+    ]
+  },
+  "word-messenger": {
+    "file": "messenger.svg",
+    "role": "word",
+    "crop": [
+      0.25,
+      0.3,
+      0.5,
+      0.667
+    ]
+  }
+}

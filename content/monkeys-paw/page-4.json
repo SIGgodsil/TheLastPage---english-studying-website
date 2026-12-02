@@ -5,13 +5,15 @@
   "titleVi": "Cốc, cốc",
   "level": "A2",
   "chatTitle": "The Whites 🏠",
+  "scene": { "src": "monkeys-paw/hands-paw", "alt": "An old drawing: Mr. White holds up the paw in the dark room." },
+  "mood": "candle",
   "characters": {
     "mrWhite": { "name": "Mr. White", "emoji": "👨" },
     "mrsWhite": { "name": "Mrs. White", "emoji": "👩" }
   },
   "vocab": {
-    "candle": { "en": "a white stick that burns to give light", "vi": "cây nến", "ipa": "/ˈkændəl/" },
-    "lock": { "en": "a thing on a door that keeps it closed", "vi": "ổ khóa; khóa", "ipa": "/lɑːk/" }
+    "candle": { "en": "a white stick that burns to give light", "vi": "cây nến", "ipa": "/ˈkændəl/", "image": "monkeys-paw/word-candle" },
+    "lock": { "en": "a thing on a door that keeps it closed", "vi": "ổ khóa; khóa", "ipa": "/lɑːk/", "image": "monkeys-paw/word-lock" }
   },
   "nodes": [
     {
@@ -30,6 +32,7 @@
     },
     {
       "id": "n3",
+      "image": { "src": "monkeys-paw/candle-smoke", "alt": "The candle has just gone out. A thin line of smoke rises." },
       "type": "narration",
       "text": "The [[candle]] goes out. The house is dark and very cold.",
       "vi": "Ngọn nến tắt. Căn nhà tối om và lạnh buốt.",
@@ -100,6 +103,7 @@
     },
     {
       "id": "n9",
+      "image": { "src": "monkeys-paw/door-lock", "alt": "The front door from inside, with a lock at the top." },
       "type": "message",
       "from": "mrsWhite",
       "text": "I can't reach the top [[lock]]! I need a chair.",

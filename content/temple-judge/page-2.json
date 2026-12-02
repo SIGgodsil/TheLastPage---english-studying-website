@@ -5,6 +5,8 @@
   "titleVi": "Ông lão",
   "level": "A2",
   "chatTitle": "Van 🔥",
+  "scene": { "src": "temple-judge/old-man-door", "alt": "An old man waits at an open door." },
+  "mood": "incense",
   "characters": {
     "van": {
       "name": "Van",
@@ -26,6 +28,7 @@
       "ipa": "/ˈʌndɚwɝːld/"
     },
     "court": {
+      "image": "temple-judge/word-court",
       "en": "a place where people decide if someone did wrong",
       "vi": "phiên tòa; công đường",
       "ipa": "/kɔːrt/"
@@ -192,6 +195,7 @@
     },
     {
       "id": "end",
+      "image": "temple-judge/dark-hall",
       "type": "cliffhanger",
       "text": "They pull him into the darkness…",
       "vi": "Chúng kéo chàng vào bóng tối…",

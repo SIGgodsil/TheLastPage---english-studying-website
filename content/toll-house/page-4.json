@@ -5,6 +5,8 @@
   "titleVi": "Trước khi mặt trời lên (Bình minh)",
   "level": "A2",
   "chatTitle": "Toll-house night 🏚️",
+  "scene": { "src": "toll-house/match-candle", "alt": "A match burns in the dark, next to a candle." },
+  "mood": "candle",
   "characters": {
     "lester": {
       "name": "Lester",
@@ -21,6 +23,7 @@
   },
   "vocab": {
     "match": {
+      "image": "toll-house/word-match",
       "en": "a small stick that makes fire",
       "vi": "que diêm",
       "ipa": "/mætʃ/"
@@ -117,6 +120,7 @@
     },
     {
       "id": "n6",
+      "image": { "src": "toll-house/long-hall", "alt": "A long dark hall. A man stands at the end, his back to us." },
       "type": "message",
       "from": "lester",
       "text": "There's a man at the end. His back is to us.",

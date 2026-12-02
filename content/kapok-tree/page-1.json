@@ -5,6 +5,8 @@
   "titleVi": "Cô gái trong đêm",
   "level": "A2",
   "chatTitle": "Ngo 🍵",
+  "scene": { "src": "kapok-tree/river-house", "alt": "A house by the river in the evening." },
+  "mood": "moon",
   "characters": {
     "ngo": {
       "name": "Ngo",
@@ -61,6 +63,7 @@
     },
     {
       "id": "n4",
+      "image": { "src": "kapok-tree/girl-road", "alt": "A girl walks alone on the village road at dusk." },
       "type": "message",
       "from": "ngo",
       "text": "She wore a long white dress. A young [[servant]] walked behind her.",
@@ -192,6 +195,7 @@
     },
     {
       "id": "end",
+      "image": "kapok-tree/kapok-night",
       "type": "cliffhanger",
       "text": "Late that night, Ngo quietly [[follows|follow]] Nhi Khanh into the dark.",
       "vi": "Đêm khuya, Ngộ lặng lẽ bám theo Nhị Khanh vào bóng tối.",

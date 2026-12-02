@@ -1,0 +1,68 @@
+{
+  "cover": {
+    "file": "cover.svg",
+    "role": "cover"
+  },
+  "river-house": {
+    "file": "river-house.svg",
+    "role": "scene"
+  },
+  "kapok-night": {
+    "file": "kapok-night.svg",
+    "role": "scene"
+  },
+  "door-lamp": {
+    "file": "door-lamp.svg",
+    "role": "scene"
+  },
+  "kapok-moon": {
+    "file": "kapok-moon.svg",
+    "role": "scene"
+  },
+  "girl-road": {
+    "file": "girl-road.svg",
+    "role": "photo"
+  },
+  "coffin": {
+    "file": "coffin.svg",
+    "role": "photo"
+  },
+  "open-door": {
+    "file": "open-door.svg",
+    "role": "photo"
+  },
+  "priest": {
+    "file": "priest.svg",
+    "role": "photo"
+  },
+  "word-kapok-tree": {
+    "file": "kapok-night.svg",
+    "role": "word",
+    "crop": [
+      0.2,
+      0,
+      0.667,
+      1
+    ]
+  },
+  "word-coffin": {
+    "file": "coffin.svg",
+    "role": "word",
+    "crop": [
+      0.2,
+      0.15,
+      0.6,
+      0.8
+    ]
+  },
+  "word-sword": {
+    "file": "priest.svg",
+    "role": "word",
+    "crop": [
+      0.35,
+      0,
+      0.5,
+      0.667
+    ]
+  }
+}

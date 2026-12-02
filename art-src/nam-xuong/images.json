@@ -1,0 +1,62 @@
+{
+  "cover": {
+    "file": "cover.svg",
+    "role": "cover"
+  },
+  "village": {
+    "file": "village.svg",
+    "role": "scene"
+  },
+  "grave-hill": {
+    "file": "grave-hill.svg",
+    "role": "scene"
+  },
+  "river": {
+    "file": "river.svg",
+    "role": "scene"
+  },
+  "storm-boat": {
+    "file": "storm-boat.svg",
+    "role": "scene"
+  },
+  "soldier-road": {
+    "file": "soldier-road.svg",
+    "role": "photo"
+  },
+  "shadow-wall": {
+    "file": "shadow-wall.svg",
+    "role": "photo"
+  },
+  "lamp-shadow": {
+    "file": "lamp-shadow.svg",
+    "role": "photo"
+  },
+  "hairpin": {
+    "file": "hairpin.svg",
+    "role": "photo"
+  },
+  "dragon-boat": {
+    "file": "dragon-boat.svg",
+    "role": "photo"
+  },
+  "word-shadow": {
+    "file": "shadow-wall.svg",
+    "role": "word",
+    "crop": [
+      0.35,
+      0.2,
+      0.55,
+      0.73
+    ]
+  },
+  "word-river": {
+    "file": "river.svg",
+    "role": "word",
+    "crop": [
+      0.4,
+      0.35,
+      0.5,
+      0.65
+    ]
+  }
+}

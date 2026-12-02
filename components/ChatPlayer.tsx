@@ -13,18 +13,23 @@ import {
   type PlayState,
   type Step,
 } from "@/lib/engine";
-import type { Page, StoryNode } from "@/lib/schema";
+import type { ImageInfo } from "@/lib/images";
+import { successors, type ImageRef, type Page, type StoryNode } from "@/lib/schema";
 import { track } from "@/lib/daily";
 import type { PageWords } from "@/lib/dictionary";
 import type { Glossary } from "@/lib/vocab";
 import { completePage, markWordTipSeen, savePlay, storyProgress, wordTipSeen } from "@/lib/storage";
+import Ambience from "./Ambience";
 import ChatBubble from "./ChatBubble";
 import ChoiceButtons from "./ChoiceButtons";
+import { ImagesProvider, useImages } from "./ImagesContext";
 import KeyWordsCard from "./KeyWordsCard";
 import NarrationLine from "./NarrationLine";
 import PageEnd from "./PageEnd";
+import SceneImage from "./SceneImage";
 import ShadowPractice from "./ShadowPractice";
 import TypingIndicator from "./TypingIndicator";
+import { useImageMode } from "./useImageMode";
 import { WordProvider } from "./WordContext";
 
 type Props = {
@@ -37,6 +42,10 @@ type Props = {
   words: PageWords;
   /** Title of the next page, for the end-of-page teaser. */
   nextTitle?: string;
+  /** The images this page can show (scene, photos, teaser, word pictures). */
+  images: Record<string, ImageInfo>;
+  /** The scene was the last page's blurred cliffhanger picture: sharpen it on arrival. */
+  revealScene: boolean;
 };
 
 const noSubscribe = () => () => {};
@@ -55,7 +64,11 @@ export default function ChatPlayer(props: Props) {
     () => false,
   );
   if (!isClient) return <div className="flex-1" aria-busy />;
-  return <ChatSession key={`${props.storyId}/${props.page.page}`} {...props} />;
+  return (
+    <ImagesProvider images={props.images}>
+      <ChatSession key={`${props.storyId}/${props.page.page}`} {...props} />
+    </ImagesProvider>
+  );
 }
 
 /** The saved position on this page, or the start of the page. */
@@ -80,8 +93,10 @@ function typingDelay(text: string): number {
   return Math.min(1500, 450 + text.length * 15);
 }
 
-function ChatSession({ storyId, page, totalPages, glossary, words, nextTitle }: Props) {
+function ChatSession({ storyId, page, totalPages, glossary, words, nextTitle, revealScene }: Props) {
   const [play, setPlay] = useState(() => initialState(storyId, page));
+  // The reveal plays only when the page is opened fresh, not when resuming.
+  const [freshStart] = useState(() => play.path.length === 1);
   const [showTip, setShowTip] = useState(() => !wordTipSeen());
   const hideTip = useCallback(() => setShowTip(false), []);
   // Pages 1–2 (where learners need it most) start with a "Từ cần biết" stage
@@ -103,6 +118,7 @@ function ChatSession({ storyId, page, totalPages, glossary, words, nextTitle }: 
     timer.current = null;
   };
   useEffect(() => stopTimer, []);
+  usePreloadImages(page, play.path[play.path.length - 1]);
 
   // Keep the newest line in view. Scroll to the very bottom of the page so the
   // sticky footer (which can grow to hold choices) never covers the last line.
@@ -166,13 +182,18 @@ function ChatSession({ storyId, page, totalPages, glossary, words, nextTitle }: 
         />
       )}
       {showKeyWords && <KeyWordsCard vocab={page.vocab} pageNumber={page.page} variant="review" />}
+      <Ambience mood={page.mood} />
       <div role="log" aria-live="polite" className="flex flex-1 flex-col gap-2.5 px-3 pt-5 pb-8">
+        {page.scene && <SceneImage scene={page.scene} reveal={revealScene && freshStart} />}
         {steps.map((step, i) => {
           const isLast = i === steps.length - 1;
           if (isLast && typing) {
             const from = speakerOf(step.node);
             const character = from ? page.characters[from] : undefined;
-            return character ? <TypingIndicator key="typing" name={character.name} emoji={character.emoji} /> : null;
+            const sendsPhoto = step.node.type === "message" && step.node.image !== undefined;
+            return character ? (
+              <TypingIndicator key="typing" name={character.name} emoji={character.emoji} photo={sendsPhoto} />
+            ) : null;
           }
           return (
             <StepView
@@ -203,6 +224,7 @@ function ChatSession({ storyId, page, totalPages, glossary, words, nextTitle }: 
             totalPages={totalPages}
             nextTitle={nextTitle}
             shadow={shadowLine(page)}
+            teaser={teaserOf(page)}
           />
         ) : (
           <button
@@ -229,7 +251,9 @@ function StepView({ step, page, previous, groupChat }: StepViewProps) {
     return step.pick === undefined ? null : <ChatBubble side="learner" text={node.options[step.pick].text} />;
   }
 
-  if (node.type === "narration") return <NarrationLine text={node.text} vi={node.vi} note={node.noteVi} />;
+  if (node.type === "narration") {
+    return <NarrationLine text={node.text} vi={node.vi} note={node.noteVi} image={node.image} />;
+  }
 
   if (node.type === "free-reply") {
     // Typed replies are a B1 extra, not built yet: show the task so the page still makes sense.
@@ -259,6 +283,7 @@ function StepView({ step, page, previous, groupChat }: StepViewProps) {
         vi={node.vi}
         note={node.noteVi}
         voice={node.voice}
+        photo={node.type === "message" ? node.image : undefined}
         accent={node.type === "cliffhanger"}
         footer={
           node.type === "shadow" ? (
@@ -288,6 +313,47 @@ function shadowLine(page: Page) {
   return node?.type === "shadow"
     ? { nodeId: node.id, text: node.text, vi: node.vi, names: characterNames(page) }
     : undefined;
+}
+
+/** The cliffhanger's picture, kept for the end-of-page screen (shown blurred). */
+function teaserOf(page: Page): string | undefined {
+  const node = page.nodes.find((n) => n.type === "cliffhanger");
+  return node?.type === "cliffhanger" ? node.image : undefined;
+}
+
+/** The image on a node, if it has one shown in the chat. */
+function chatImage(node: StoryNode): ImageRef | undefined {
+  return node.type === "message" || node.type === "narration" ? node.image : undefined;
+}
+
+/**
+ * Start loading the pictures on the next two lines, so a photo is ready when
+ * the learner taps. Only in "auto" mode: in data-saving mode nothing loads
+ * until asked.
+ */
+function usePreloadImages(page: Page, currentId: string) {
+  const { get } = useImages();
+  const mode = useImageMode();
+  useEffect(() => {
+    if (mode !== "auto") return;
+    const index = new Map(page.nodes.map((n, i) => [n.id, i]));
+    let frontier = [currentId];
+    for (let depth = 0; depth < 2; depth++) {
+      frontier = frontier.flatMap((id) => {
+        const i = index.get(id);
+        return i === undefined ? [] : successors(page.nodes, i);
+      });
+      for (const id of frontier) {
+        const i = index.get(id);
+        const image = i === undefined ? null : get(chatImage(page.nodes[i])?.src);
+        if (!image) continue;
+        const img = new Image();
+        img.sizes = "(max-width: 576px) 75vw, 420px";
+        img.srcset = image.srcSet;
+        img.src = image.src;
+      }
+    }
+  }, [page, currentId, get, mode]);
 }
 
 /** A one-time tip above the chat: every word can be tapped. */

@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900">
+<defs>
+  <filter id="soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="18"/></filter>
+  <filter id="softer" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="40"/></filter>
+  <filter id="blur4" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="4"/></filter>
+  <filter id="grain" x="0" y="0" width="100%" height="100%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="98" result="n"/>
+    <feColorMatrix type="saturate" values="0"/>
+  </filter>
+  <radialGradient id="vig" cx="50%" cy="50%" r="75%">
+    <stop offset="55%" stop-color="#000" stop-opacity="0"/>
+    <stop offset="100%" stop-color="#000" stop-opacity="0.28"/>
+  </radialGradient>
+  <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+    <stop offset="0%" stop-color="#fff" stop-opacity="1"/>
+    <stop offset="100%" stop-color="#fff" stop-opacity="0"/>
+  </radialGradient>
+  <radialGradient id="dark" cx="50%" cy="50%" r="50%">
+    <stop offset="0%" stop-color="#000" stop-opacity="1"/>
+    <stop offset="100%" stop-color="#000" stop-opacity="0"/>
+  </radialGradient>
+</defs>
+<rect width="1200" height="900" fill="rgb(15,15,15)"/>
+<path d="M0 0L520 340V600L0 900Z" fill="rgb(41,41,41)"/><path d="M1200 0L680 340V600L1200 900Z" fill="rgb(36,36,36)"/><path d="M0 900L520 600H680L1200 900Z" fill="rgb(61,61,61)"/>
+<rect x="520" y="340" width="160" height="260" fill="rgb(26,26,26)" />
+<ellipse cx="600" cy="520" rx="140" ry="100" fill="url(#glow)" opacity="0.25"/>
+<g fill="rgb(5,5,5)"><path d="M595.8 468L595.5 475.5L604.5 475.5L604.2 468ZM595.5 473.3C586.5 474 581.3 475.5 580.8 481.5L585.3 522L584.3 546L615.8 546L614.7 522L619.2 481.5C618.8 475.5 613.5 474 604.5 473.3ZM587.3 543L587 597Q586.2 600 593.7 600L594.9 597L598.8 543ZM601.2 543L605.1 597Q606.3 600 613.8 600L613.1 597L612.8 543ZM581.3 480Q576 504 577.5 532.5L582.8 534Q582 504 586.5 489ZM618.8 480Q624 504 622.5 532.5L617.3 534Q618 504 613.5 489Z"/><ellipse cx="600" cy="460.5" rx="8.3" ry="9.9"/></g>
+<ellipse cx="180" cy="700" rx="260" ry="260" fill="url(#glow)" opacity="0.2"/>
+<rect width="1200" height="900" filter="url(#grain)" opacity="0.1"/>
+<rect width="1200" height="900" fill="url(#vig)"/>
+</svg>

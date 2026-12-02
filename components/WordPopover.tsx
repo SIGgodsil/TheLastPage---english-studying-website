@@ -3,7 +3,9 @@
 import { useEffect, useLayoutEffect, useRef } from "react";
 import { createPortal } from "react-dom";
 import type { WordInfo } from "@/lib/dictionary";
+import { useImages } from "./ImagesContext";
 import SpeakButton from "./SpeakButton";
+import StoryImage from "./StoryImage";
 
 type Props = {
   /** The word as it appears in the text, e.g. "buries". */
@@ -82,6 +84,7 @@ export default function WordPopover({ shown, wordKey, entry, anchor, pageNumber,
 
   /** Set for story key words: the page that introduced them. */
   const introduced = entry?.page;
+  const picture = useImages().get(entry?.image);
   // The same word written differently only by case ("So do I", "Greetings") is shown as written.
   const sameWord = shown.toLowerCase().replace(/’/g, "'") === wordKey;
   const headword = sameWord ? shown : wordKey;
@@ -130,12 +133,19 @@ export default function WordPopover({ shown, wordKey, entry, anchor, pageNumber,
 
       {entry ? (
         <>
-          <p className="mt-2 text-[1.15rem] leading-snug">{entry.vi}</p>
-          {entry.en && (
-            <p lang="en" className="mt-1.5 leading-snug text-muted italic">
-              {entry.en}
-            </p>
-          )}
+          <div className="mt-2 flex items-start gap-3">
+            {picture && (
+              <StoryImage image={picture} alt="" sizes="72px" className="w-[4.5rem] shrink-0 rounded-xl border border-line" />
+            )}
+            <div className="min-w-0">
+              <p className="text-[1.15rem] leading-snug">{entry.vi}</p>
+              {entry.en && (
+                <p lang="en" className="mt-1.5 leading-snug text-muted italic">
+                  {entry.en}
+                </p>
+              )}
+            </div>
+          </div>
           {introduced !== undefined && introduced < pageNumber && (
             <p className="mt-2.5 rounded-xl bg-wine/[0.06] px-3 py-2 text-sm text-ink/85 italic">
               Bạn đã gặp từ này ở trang {introduced}. Nhớ được không? 😊

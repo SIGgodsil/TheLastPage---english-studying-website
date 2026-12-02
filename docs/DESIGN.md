@@ -43,3 +43,16 @@ The look of The Last Page: a printed literary magazine on warm paper. Built with
 - **Lists:** each story is a soft card with its metadata in an eyebrow above the title.
 - **Motion:** colour and transform only, 150 ms; everything is cut short under `prefers-reduced-motion`.
 - **Focus:** a 2 px wine outline on `:focus-visible`, everywhere.
+
+## Images
+
+Pictures make the stories less of a wall of text. They stay quiet, like plates in an old book, and never change how a page plays (`docs/TASK-IMAGES.md`).
+
+- **Treatment:** every picture is ink on paper: greyscale, then mapped from ink `#2B2420` (lifted 5 %) to paper `#F7F3EA`. No other colour, so old engravings and our own drawings sit together. `scripts/build-images.mjs` does this; never hand-colour a file in `public/img`.
+- **Sources:** old public-domain plates where the story has them (Doré, Darley, Greiffenhagen, Owen). Everything else is our own ink-silhouette drawing, built from the shared kit in `art-src/_kit/kit.mjs`: misty layered hills, bamboo, figures seen from behind, soft lamp and moon glows, paper grain and a vignette.
+- **Shapes:** cover 3:4, scene 3:2, photo 4:3, word 1:1. Files are 360 and 720 px wide (covers 180/360, words 120/240), WebP.
+- **What we show:** places, objects, light and people from behind or far away. What we never show: ghost faces, bodies, blood, wounds, weapons in use. Horror is suggested, as in the text. A picture never shows something before the line that reveals it.
+- **Placement:** one scene at the top of each page, at most two pictures in the chat, a blurred teaser on the page-end screen. Chat pictures sit in the bubble's top, full bubble width, `rounded-2xl` corners clipped by the bubble.
+- **Loading:** an aspect-ratio box with a 16 px blurred preview, so nothing jumps; the picture fades in. In "Chạm để tải ảnh" mode (data saving) a picture loads only after "Xem ảnh" is tapped. Tapping a picture opens it larger in a bottom sheet with its `alt` as the caption.
+- **Ambience:** a page `mood` adds a very faint CSS layer behind the chat (rain, fog, candle flicker, moon glow, water ripples, incense smoke, lamp light). It rests still under `prefers-reduced-motion`.
+- **Budget:** at most 250 KB of pictures per page at 720 px (the teaser is an inline blur and costs nothing).

@@ -5,12 +5,15 @@
   "titleVi": "Ô cửa sổ",
   "level": "A2",
   "chatTitle": "Brisbane 🎩",
+  "scene": { "src": "upper-berth/porthole-open", "alt": "The small round window is wide open. The sea is outside." },
+  "mood": "fog",
   "characters": {
     "brisbane": {
       "name": "Brisbane",
       "emoji": "🎩"
     },
     "captain": {
+      "image": "upper-berth/word-captain",
       "name": "The captain",
       "emoji": "⚓"
     },
@@ -39,6 +42,7 @@
   "nodes": [
     {
       "id": "n1",
+      "image": { "src": "upper-berth/captain", "alt": "The captain stands on the deck at night." },
       "type": "message",
       "from": "brisbane",
       "text": "I went to the [[captain]]. He looked serious.",
@@ -187,6 +191,7 @@
     },
     {
       "id": "end",
+      "image": "upper-berth/upper-dark",
       "type": "cliffhanger",
       "from": "brisbane",
       "text": "Something is moving in the [[upper]] bed above me…",

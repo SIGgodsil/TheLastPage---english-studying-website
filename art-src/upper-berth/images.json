@@ -1,0 +1,64 @@
+{
+  "cover": {
+    "file": "cover.svg",
+    "role": "cover"
+  },
+  "steamship": {
+    "file": "steamship.svg",
+    "role": "scene"
+  },
+  "porthole-open": {
+    "file": "porthole-open.svg",
+    "role": "scene"
+  },
+  "upper-dark": {
+    "file": "upper-dark.svg",
+    "role": "scene"
+  },
+  "lamp-cabin": {
+    "file": "lamp-cabin.svg",
+    "role": "scene"
+  },
+  "bunks": {
+    "file": "bunks.svg",
+    "role": "photo"
+  },
+  "captain": {
+    "file": "captain.svg",
+    "role": "photo"
+  },
+  "corridor": {
+    "file": "corridor.svg",
+    "role": "photo"
+  },
+  "word-ship": {
+    "file": "steamship.svg",
+    "role": "word",
+    "crop": [
+      0.15,
+      0,
+      0.667,
+      1
+    ]
+  },
+  "word-cabin": {
+    "file": "bunks.svg",
+    "role": "word",
+    "crop": [
+      0.1,
+      0,
+      0.75,
+      1
+    ]
+  },
+  "word-captain": {
+    "file": "captain.svg",
+    "role": "word",
+    "crop": [
+      0.25,
+      0,
+      0.75,
+      1
+    ]
+  }
+}

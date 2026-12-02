@@ -6,6 +6,7 @@ import ChatHeader from "@/components/ChatHeader";
 import ChatPlayer from "@/components/ChatPlayer";
 import { loadDictionary, loadPages, loadStories, loadStory } from "@/lib/content";
 import { pageWords } from "@/lib/dictionary";
+import { ogImage, pageImages } from "@/lib/images";
 import { buildGlossary } from "@/lib/vocab";
 
 type Props = PageProps<"/story/[storyId]/[page]">;
@@ -29,14 +30,31 @@ async function getChat(storyId: string, rawPage: string) {
   // Words from this page and earlier ones: a word is defined where it first appears.
   const nextTitle = pages.find((p) => p.page === pageNumber + 1)?.title;
   const glossary = buildGlossary(pages, pageNumber);
-  // Only the dictionary words this page uses travel to the browser.
-  return { story, page, nextTitle, glossary, words: pageWords(page, dictionary, glossary) };
+  // The scene opens sharp from blur when it was the last page's cliffhanger teaser.
+  const previousCliff = pages.find((p) => p.page === pageNumber - 1)?.nodes.find((n) => n.type === "cliffhanger");
+  const revealScene =
+    page.scene !== undefined && previousCliff?.type === "cliffhanger" && previousCliff.image === page.scene.src;
+  // Only the dictionary words and images this page uses travel to the browser.
+  return {
+    story,
+    page,
+    nextTitle,
+    glossary,
+    words: pageWords(page, dictionary, glossary),
+    images: pageImages(page, glossary),
+    revealScene,
+  };
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { storyId, page } = await params;
   const chat = await getChat(storyId, page);
-  return { title: chat ? `${chat.page.title} · ${chat.story.title} · The Last Page` : "The Last Page" };
+  if (!chat) return { title: "The Last Page" };
+  const og = ogImage(chat.story.id);
+  return {
+    title: `${chat.page.title} · ${chat.story.title} · The Last Page`,
+    ...(og && { openGraph: { images: [og] } }),
+  };
 }
 
 export default function StoryPage({ params }: Props) {
@@ -65,6 +83,8 @@ async function Chat({ params }: Pick<Props, "params">) {
         glossary={chat.glossary}
         words={chat.words}
         nextTitle={chat.nextTitle}
+        images={chat.images}
+        revealScene={chat.revealScene}
       />
     </>
   );

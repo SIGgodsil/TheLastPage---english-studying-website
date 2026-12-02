@@ -1,7 +1,9 @@
 "use client";
 
 import type { Page } from "@/lib/schema";
+import { useImages } from "./ImagesContext";
 import SpeakButton from "./SpeakButton";
+import StoryImage from "./StoryImage";
 
 type Props = {
   vocab: Page["vocab"];
@@ -57,10 +59,19 @@ export default function KeyWordsCard({ vocab, pageNumber, variant }: Props) {
 }
 
 function WordList({ words }: { words: [string, Page["vocab"][string]][] }) {
+  const { get } = useImages();
   return (
     <ul className="flex flex-col divide-y divide-line">
       {words.map(([key, entry]) => (
         <li key={key} className="flex items-center gap-3 py-2.5">
+          {get(entry.image) && (
+            <StoryImage
+              image={get(entry.image)!}
+              alt=""
+              sizes="56px"
+              className="w-14 shrink-0 rounded-xl border border-line"
+            />
+          )}
           <div className="min-w-0 flex-1">
             <p className="flex flex-wrap items-baseline gap-x-2">
               <span lang="en" className="text-lg text-wine">

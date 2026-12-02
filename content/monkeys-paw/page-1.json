@@ -5,13 +5,15 @@
   "titleVi": "Vị khách trong mưa",
   "level": "A2",
   "chatTitle": "Herbert",
+  "scene": { "src": "monkeys-paw/house-rain", "alt": "A small house on a rainy night. One window is lit." },
+  "mood": "rain",
   "characters": {
     "herbert": { "name": "Herbert", "emoji": "😄" },
     "morris": { "name": "Sergeant-Major Morris", "emoji": "🎖️" }
   },
   "vocab": {
     "knock": { "en": "to hit a door so someone opens it", "vi": "gõ (cửa); tiếng gõ cửa", "ipa": "/nɑːk/" },
-    "paw": { "en": "the foot of an animal, like a cat or monkey", "vi": "bàn chân (của thú)", "ipa": "/pɑː/", "ipaCheck": true },
+    "paw": { "en": "the foot of an animal, like a cat or monkey", "vi": "bàn chân (của thú)", "ipa": "/pɑː/", "ipaCheck": true, "image": "monkeys-paw/word-paw" },
     "spell": { "en": "magic words that make strange things happen", "vi": "bùa phép", "ipa": "/spel/" },
     "wish": { "en": "something you want very much to happen", "vi": "điều ước; ước", "ipa": "/wɪʃ/" },
     "careful": { "en": "thinking about what you do, so nothing bad happens", "vi": "cẩn thận", "ipa": "/ˈkerfəl/" }
@@ -71,6 +73,7 @@
     },
     {
       "id": "n5",
+      "image": { "src": "monkeys-paw/paw", "alt": "A small, dry brown paw on a wooden table." },
       "type": "message",
       "from": "herbert",
       "text": "It's a dry, brown [[paw]] 😬 Listen, I'm recording him 🎙️",
@@ -143,6 +146,7 @@
     },
     {
       "id": "end",
+      "image": "monkeys-paw/fireside",
       "type": "cliffhanger",
       "from": "herbert",
       "text": "And he's… smiling. 😳",

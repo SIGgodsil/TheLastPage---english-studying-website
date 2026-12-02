@@ -5,6 +5,8 @@
   "titleVi": "Dòng sông",
   "level": "A2",
   "chatTitle": "Vu Nuong 🌸",
+  "scene": { "src": "nam-xuong/river", "alt": "A wide, quiet river under a pale sky." },
+  "mood": "water",
   "characters": {
     "vuNuong": {
       "name": "Vu Nuong",
@@ -31,6 +33,7 @@
       "ipa": "/ˈneɪbɚ/"
     },
     "river": {
+      "image": "nam-xuong/word-river",
       "en": "a long line of water that flows to the sea",
       "vi": "sông; dòng sông",
       "ipa": "/ˈrɪvɚ/"
@@ -129,6 +132,7 @@
     },
     {
       "id": "n8",
+      "image": { "src": "nam-xuong/lamp-shadow", "alt": "A man and a boy sit by a small lamp at night." },
       "type": "narration",
       "text": "That night, a small lamp burns. Truong Sinh sits alone with Dan.",
       "noteVi": "*a small lamp burns*: một ngọn đèn nhỏ cháy. *sits alone with Dan*: ngồi một mình với Đản."
@@ -190,6 +194,7 @@
     },
     {
       "id": "end",
+      "image": "nam-xuong/storm-boat",
       "type": "cliffhanger",
       "from": "truongSinh",
       "text": "Now I understand. But it is too late.",

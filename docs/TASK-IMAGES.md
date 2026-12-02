@@ -60,7 +60,7 @@ Every phase is checked against this rule before it is called done.
 | D2 | Colour treatment | Pure ink-on-paper duotone. Wine red is never used inside images: it stays for actions (DESIGN.md: one accent moment per view) |
 | D3 | Faces of main characters | Avoided: back views, silhouettes, hands. The learner imagines the faces, and the emoji avatars never clash with a drawn face |
 | D4 | Image processing tool | `sharp` as a **devDependency**, used only by an offline script (Next.js already pulls it in as an optional dependency, so check `node_modules` first; ask before adding it to `package.json`) |
-| D5 | Raw source files | Kept in `art-src/` (git-ignored, outside `public/`). Only processed files are committed. `credits.json` records where every raw file came from |
+| D5 | Raw source files | Kept in `art-src/<story-id>/`, outside `public/`. Our own drawings are small text (`draw.mjs`, the `.svg` it writes, `images.json`), so they are committed and can be rebuilt; raw raster scans (`*.jpg`, `*.png`, `*.gif`, …) are git-ignored and re-downloadable from the URLs in `credits.json`. Only processed files go to `public/img/` |
 | D6 | `next/image` optimisation | Not used: the Vercel Hobby plan has a monthly quota of image transformations. The build script makes the sizes we need, and pages use plain `<img srcset>` |
 
 ## Budget
@@ -201,23 +201,23 @@ the photo is ready when the learner taps.
       picture) and run them through three treatments: pure duotone, duotone
       with paper grain, soft sepia. View them on a real phone at 360 px, in
       daylight and at night. Choose one (D2).
-- [ ] Write a one-page style guide in `docs/DESIGN.md` ("Images"): treatment,
+- [x] Write a one-page style guide in `docs/DESIGN.md` ("Images"): treatment,
       crops, what may and may not be shown, the generation prompt, the
       size budget.
-- [ ] Settle D1–D6.
+- [x] Settle D1–D6.
 
 ### Phase 1: pipeline and data model
 
-- [ ] `scripts/build-images.mjs` + `npm run images` + `art-src/` in `.gitignore`.
-- [ ] `lib/image-manifest.json`, `content/credits.json`, `lib/images.ts`
+- [x] `scripts/build-images.mjs` + `npm run images` + `art-src/` in `.gitignore`.
+- [x] `lib/image-manifest.json`, `content/credits.json`, `lib/images.ts`
       (`imageSrc(key)`, `imageMeta(key)`, null when missing).
-- [ ] Schema: the optional fields above. Update `docs/PRODUCT.md` section 6.
-- [ ] `check-content.mjs`: keys exist, `alt` present, images only on allowed
+- [x] Schema: the optional fields above. Update `docs/PRODUCT.md` section 6.
+- [x] `check-content.mjs`: keys exist, `alt` present, images only on allowed
       node types, at most 2 chat photos a page, never on two nodes in a row.
-- [ ] Flow check: `lib/engine.ts` is untouched; a page with images has the
+- [x] Flow check: `lib/engine.ts` is untouched; a page with images has the
       same nodes and taps as before; a saved position from before the update
       resumes at the same line.
-- [ ] `StoryImage`, the photo in `ChatBubble`, the picture in `NarrationLine`,
+- [x] `StoryImage`, the photo in `ChatBubble`, the picture in `NarrationLine`,
       `SceneImage`, `ImageViewer`, with two test images.
 
 ### Phase 2: pilot story, *The Monkey's Paw*
@@ -232,10 +232,10 @@ already there:
 | 3 *Two Hundred Pounds* | the gate and the man in the dark suit (the reveal) | a letter on the table; a misty road two miles away (never the grave) | hands holding up the [[paw]] by candlelight |
 | 4 *Knock, Knock* | the hands and the paw (the reveal) | on narration n3: the [[candle]] going out; the front door from inside, with its [[lock]] | none: the story ends on text |
 
-- [ ] Find or make the pictures, process them, write the `alt` text.
-- [ ] `mood` for each page (rain, candle, candle, candle) and the `Ambience` layer.
-- [ ] Cover and OG card; the story's shelf card shows the cover.
-- [ ] The cliffhanger blur and reveal.
+- [x] Find or make the pictures, process them, write the `alt` text.
+- [x] `mood` for each page (rain, candle, candle, candle) and the `Ambience` layer.
+- [x] Cover and OG card; the story's shelf card shows the cover.
+- [x] The cliffhanger blur and reveal.
 - [ ] Test with 3–5 real learners on their own phones. Ask (in Vietnamese):
       Did the pictures make you want to read on? Did any picture feel too scary?
       Did any picture spoil the story? Did the page load slowly?
@@ -245,9 +245,9 @@ already there:
 
 The cheapest change that the most learners see.
 
-- [ ] A cover for each of the 10 stories on their existing shelf cards.
-- [ ] `mood` for all 40 pages (tier C, nearly free).
-- [ ] An OG share card for every story; `generateMetadata` uses it on the
+- [x] A cover for each of the 10 stories on their existing shelf cards.
+- [x] `mood` for all 40 pages (tier C, nearly free).
+- [x] An OG share card for every story; `generateMetadata` uses it on the
       intro page, the Last Page and shared endings.
 
 ### Phase 4: chat images for the other nine stories
@@ -255,22 +255,22 @@ The cheapest change that the most learners see.
 Two stories at a time, in map order (each themed pair: one Western, one
 Vietnamese), so each round tests both sources (tier A and tier B):
 
-- [ ] Pair 1: *The Girl from Nam Xương* (the shadow on the wall by the lamp is
+- [x] Pair 1: *The Girl from Nam Xương* (the shadow on the wall by the lamp is
       the story's key image: tier C plus one scene)
-- [ ] Pair 2: *The Upper Berth*, *The Water Ghost*
-- [ ] Pair 3: *The Legend of Sleepy Hollow*, *The Kapok Tree*
-- [ ] Pair 4: *Bluebeard*, *The Legend of the Mosquito*
-- [ ] Pair 5: *The Toll-House*, *The Temple Judge*
+- [x] Pair 2: *The Upper Berth*, *The Water Ghost*
+- [x] Pair 3: *The Legend of Sleepy Hollow*, *The Kapok Tree*
+- [x] Pair 4: *Bluebeard*, *The Legend of the Mosquito*
+- [x] Pair 5: *The Toll-House*, *The Temple Judge*
 
 For each story: shot list from the page text → sources → process → `alt`
 text → `check-content` → read the whole story through at 360 px.
 
 ### Phase 5: images for learning
 
-- [ ] Picture word cards: vocab `image` on the existing "Từ cần biết" card and
+- [x] Picture word cards: vocab `image` on the existing "Từ cần biết" card and
       in the word popover (only concrete words: *paw*, *candle*, *lock*, not
       *careful*).
-- [ ] The shared ending page shows the story cover above the learner's ending.
+- [x] The shared ending page shows the story cover above the learner's ending.
 
 ## Definition of done (every phase)
 

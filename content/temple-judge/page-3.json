@@ -5,6 +5,8 @@
   "titleVi": "Phiên tòa cõi chết",
   "level": "A2",
   "chatTitle": "Van 🔥",
+  "scene": { "src": "temple-judge/dark-hall", "alt": "A long dark hall with tall pillars and incense." },
+  "mood": "fog",
   "characters": {
     "van": {
       "name": "Van",
@@ -26,6 +28,7 @@
       "ipa": "/ˈlaɪɚ/"
     },
     "messenger": {
+      "image": "temple-judge/word-messenger",
       "en": "a person who carries a message or letter",
       "vi": "người đưa tin",
       "ipa": "/ˈmesəndʒɚ/"
@@ -169,6 +172,7 @@
     },
     {
       "id": "n7",
+      "image": { "src": "temple-judge/messenger", "alt": "A messenger in a dark robe hurries through the mist." },
       "type": "narration",
       "text": "The king sends a [[messenger]] to Tan Vien.",
       "vi": "Nhà vua sai một người đưa tin đến Tản Viên.",
@@ -176,6 +180,7 @@
     },
     {
       "id": "end",
+      "image": "temple-judge/big-doors",
       "type": "cliffhanger",
       "text": "The ghost general's face turns white.",
       "vi": "Mặt viên tướng ma trắng bệch.",

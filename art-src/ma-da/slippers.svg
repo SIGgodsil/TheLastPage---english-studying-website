@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900">
+<defs>
+  <filter id="soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="18"/></filter>
+  <filter id="softer" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="40"/></filter>
+  <filter id="blur4" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="4"/></filter>
+  <filter id="grain" x="0" y="0" width="100%" height="100%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="47" result="n"/>
+    <feColorMatrix type="saturate" values="0"/>
+  </filter>
+  <radialGradient id="vig" cx="50%" cy="50%" r="75%">
+    <stop offset="55%" stop-color="#000" stop-opacity="0"/>
+    <stop offset="100%" stop-color="#000" stop-opacity="0.28"/>
+  </radialGradient>
+  <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+    <stop offset="0%" stop-color="#fff" stop-opacity="1"/>
+    <stop offset="100%" stop-color="#fff" stop-opacity="0"/>
+  </radialGradient>
+  <radialGradient id="dark" cx="50%" cy="50%" r="50%">
+    <stop offset="0%" stop-color="#000" stop-opacity="1"/>
+    <stop offset="100%" stop-color="#000" stop-opacity="0"/>
+  </radialGradient>
+</defs>
+<rect width="1200" height="900" fill="rgb(115,115,115)"/>
+<path d="M-10 831.3Q360 827.9 720 828.5T1210 824.6M-10 210.6Q360 210.8 720 206.4T1210 218.2M-10 559.8Q360 563.7 720 562.5T1210 557.7M-10 659.2Q360 666.8 720 659.5T1210 663.1M-10 379.6Q360 379.4 720 381.9T1210 386.5M-10 881.6Q360 881 720 880.1T1210 886.2M-10 242.4Q360 247.4 720 242.7T1210 239.9M-10 410.3Q360 400.5 720 410.1T1210 410.9M-10 687.4Q360 679.3 720 690.5T1210 685.9M-10 296.8Q360 297.7 720 292.4T1210 298.8M-10 250.5Q360 251.6 720 246.9T1210 257.7M-10 767.3Q360 775.7 720 765.8T1210 762.3M-10 592.8Q360 592.8 720 588.5T1210 597.1M-10 860.9Q360 851 720 860.7T1210 867.4M-10 619.3Q360 620.4 720 624.2T1210 616M-10 690.6Q360 687.9 720 690.3T1210 693.9M-10 4.9Q360 -0.3 720 4.9T1210 9.5M-10 768.5Q360 759.9 720 768.1T1210 770.7M-10 880.8Q360 883.1 720 878.6T1210 884.2M-10 692.9Q360 689.1 720 697.5T1210 697.3" stroke="rgb(77,77,77)" stroke-width="2" fill="none" opacity="0.35"/>
+<path d="M0 0H1200V300Q600 360 0 280Z" fill="rgb(64,64,64)"/>
+<path d="M827.7 20h79.5M263.7 25.4h71.9M102.2 34.1h73.1M864.1 45h66.4M1086.7 57.3h50M935.8 71h100.7M792.7 85.9h31.4M558.5 101.7h64.3M1075.9 118.5h65.9M906.4 136.2h128M304.3 154.6h32.8M952.2 173.9h63.1M327.1 193.8h51.1M564.1 214.4h212.1M294.6 235.7h45.9M1018.3 257.5h96.6" stroke="rgb(153,153,153)" stroke-width="1.6" stroke-linecap="round" opacity="0.5"/>
+<ellipse cx="600" cy="640" rx="340" ry="60" fill="url(#dark)" opacity="0.4"/>
+<g transform="translate(500 600) rotate(-14)"><path d="M0 -130Q57.2 -130 52 0Q46.8 130 0 130Q-46.8 130 -52 0Q-57.2 -130 0 -130Z" fill="rgb(199,199,199)" stroke="rgb(20,20,20)" stroke-width="5"/><path d="M-49.4 -46.8Q0 -13 49.4 -46.8" stroke="rgb(38,38,38)" stroke-width="20.8" fill="none"/></g>
+<g transform="translate(690 630) rotate(10)"><path d="M0 -130Q57.2 -130 52 0Q46.8 130 0 130Q-46.8 130 -52 0Q-57.2 -130 0 -130Z" fill="rgb(199,199,199)" stroke="rgb(20,20,20)" stroke-width="5"/><path d="M-49.4 -46.8Q0 -13 49.4 -46.8" stroke="rgb(38,38,38)" stroke-width="20.8" fill="none"/></g>
+<path d="M238.5 900q-7.2 -59.2 15.7 -118.4M868.6 900q-4.7 -52.9 18.6 -105.7M157 900q4 -50.7 8.6 -101.3M340.1 900q-4.3 -62.6 12.9 -125.1M770.4 900q0.7 -40.3 17.9 -80.6M1038.7 900q7.5 -43.8 -3.3 -87.5M812.7 900q-9 -39 17.3 -78M245.4 900q-0.1 -46.5 -6.8 -93.1M1001.1 900q-6.1 -53.4 -7 -106.9M586.6 900q3.2 -38.1 -0.2 -76.2M664 900q1.4 -63.3 -4.2 -126.7M621 900q0.7 -38.7 15 -77.4M692.5 900q0.7 -49.9 10.7 -99.9M596.2 900q8.6 -33 8.9 -66M769.4 900q3.1 -47.6 20.5 -95.1M1101 900q4.6 -26.8 -6.1 -53.7M799 900q9.5 -51 13 -101.9M1085.8 900q-5.4 -57 11.6 -114M1148.6 900q8.8 -30.8 11.6 -61.6M951.8 900q5.4 -39.5 0.7 -79M858 900q-8.6 -59.4 8.5 -118.9M668.2 900q0.7 -38.5 -0.5 -77M585.6 900q6.4 -33.3 11.8 -66.5M685.6 900q6.8 -62.8 -8 -125.6M258 900q3.7 -49.2 -3.1 -98.5M315.3 900q2.8 -60.9 -8.9 -121.8M553.1 900q-6.2 -29.5 -5.6 -59.1M211.9 900q-4.2 -33.5 15.8 -66.9M176 900q3.8 -59.4 16 -118.7M454.6 900q0.6 -63 19.6 -125.9M993.7 900q-4.9 -44.8 18.6 -89.6M1130 900q-2.8 -29.2 1.4 -58.5M1082.3 900q-1.6 -43 15.5 -86M885.6 900q6.5 -47.5 -6.9 -95.1M7.3 900q7.5 -62.8 18.5 -125.6M993.8 900q5.6 -60.5 17.1 -120.9M428.2 900q6.3 -44.1 -4.1 -88.2M477.9 900q0.4 -47.9 17.7 -95.8M46.3 900q-7.7 -45.9 12.6 -91.8M483.6 900q2.6 -51.9 -3.3 -103.8" stroke="rgb(38,38,38)" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+<rect width="1200" height="900" filter="url(#grain)" opacity="0.1"/>
+<rect width="1200" height="900" fill="url(#vig)"/>
+</svg>

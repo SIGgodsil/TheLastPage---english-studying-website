@@ -5,6 +5,8 @@
   "titleVi": "Bé Lan",
   "level": "A2",
   "chatTitle": "Nam 🏊",
+  "scene": { "src": "ma-da/lamp-bank", "alt": "A small lamp on the river bank at night." },
+  "mood": "water",
   "characters": {
     "nam": {
       "name": "Nam",
@@ -18,6 +20,7 @@
       "ipa": "/ˈmɪsɪŋ/"
     },
     "slipper": {
+      "image": "ma-da/word-slipper",
       "en": "a soft, easy shoe you wear at home",
       "vi": "dép (đi trong nhà)",
       "ipa": "/ˈslɪpɚ/"
@@ -73,6 +76,7 @@
     },
     {
       "id": "j1",
+      "image": { "src": "ma-da/slippers", "alt": "Two small slippers on the river bank." },
       "type": "narration",
       "text": "On the [[bank]], Nam finds two small pink [[slippers|slipper]].",
       "vi": "Trên bờ sông, Nam thấy đôi dép nhỏ màu hồng."
@@ -160,6 +164,7 @@
     },
     {
       "id": "end",
+      "image": "ma-da/under-water",
       "type": "cliffhanger",
       "text": "Nam drops the lamp and jumps into the dark [[river]].",
       "vi": "Nam buông rơi ngọn đèn và nhảy xuống dòng sông tối.",

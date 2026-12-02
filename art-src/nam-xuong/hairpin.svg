@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900">
+<defs>
+  <filter id="soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="18"/></filter>
+  <filter id="softer" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="40"/></filter>
+  <filter id="blur4" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="4"/></filter>
+  <filter id="grain" x="0" y="0" width="100%" height="100%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="10" result="n"/>
+    <feColorMatrix type="saturate" values="0"/>
+  </filter>
+  <radialGradient id="vig" cx="50%" cy="50%" r="75%">
+    <stop offset="55%" stop-color="#000" stop-opacity="0"/>
+    <stop offset="100%" stop-color="#000" stop-opacity="0.28"/>
+  </radialGradient>
+  <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+    <stop offset="0%" stop-color="#fff" stop-opacity="1"/>
+    <stop offset="100%" stop-color="#fff" stop-opacity="0"/>
+  </radialGradient>
+  <radialGradient id="dark" cx="50%" cy="50%" r="50%">
+    <stop offset="0%" stop-color="#000" stop-opacity="1"/>
+    <stop offset="100%" stop-color="#000" stop-opacity="0"/>
+  </radialGradient>
+</defs>
+<rect width="1200" height="900" fill="rgb(77,77,77)"/>
+<ellipse cx="600" cy="450" rx="640" ry="420" fill="url(#glow)" opacity="0.65"/>
+<path d="M120 240Q600 160 1080 260L1120 760Q620 700 80 780Z" fill="rgb(184,184,184)"/>
+<path d="M200 300Q600 240 1000 320M180 520Q600 460 1040 540M160 700Q600 640 1060 700" stroke="rgb(153,153,153)" stroke-width="3" fill="none"/>
+<ellipse cx="600" cy="520" rx="360" ry="40" fill="url(#dark)" opacity="0.35"/>
+<g transform="rotate(-14 600 470)"><rect x="300" y="458" width="560" height="16" rx="8" fill="rgb(115,115,115)" stroke="rgb(26,26,26)" stroke-width="4"/><path d="M860 466l60 0" stroke="rgb(26,26,26)" stroke-width="6" stroke-linecap="round"/><circle cx="300" cy="466" r="46" fill="rgb(128,128,128)" stroke="rgb(26,26,26)" stroke-width="6"/><path d="M300 420l14 32 34 4-26 22 8 34-30-18-30 18 8-34-26-22 34-4Z" fill="rgb(217,217,217)"/></g>
+<rect width="1200" height="900" filter="url(#grain)" opacity="0.1"/>
+<rect width="1200" height="900" fill="url(#vig)"/>
+</svg>

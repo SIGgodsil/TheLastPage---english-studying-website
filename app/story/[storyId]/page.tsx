@@ -4,7 +4,9 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import IntroStart from "@/components/IntroStart";
+import StoryImage from "@/components/StoryImage";
 import { loadStories, loadStory } from "@/lib/content";
+import { imageInfo, ogImage } from "@/lib/images";
 
 // The story's introduction, before page 1: where and when, the set-up (no
 // spoilers), who the learner is, whose messages they read, and how to play.
@@ -25,7 +27,9 @@ async function getStory(storyId: string) {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { storyId } = await params;
   const story = await getStory(storyId);
-  return { title: story ? `${story.title} · Giới thiệu · The Last Page` : "The Last Page" };
+  if (!story) return { title: "The Last Page" };
+  const og = ogImage(story.id);
+  return { title: `${story.title} · Giới thiệu · The Last Page`, ...(og && { openGraph: { images: [og] } }) };
 }
 
 export default function IntroRoute({ params }: Props) {
@@ -56,6 +60,7 @@ async function Intro({ params }: Pick<Props, "params">) {
   const story = await getStory(storyId);
   if (!story) notFound();
   const { intro } = story;
+  const cover = imageInfo(story.cover);
 
   return (
     <div className="flex flex-1 flex-col gap-7">
@@ -69,6 +74,15 @@ async function Intro({ params }: Pick<Props, "params">) {
       </nav>
 
       <header className="text-center">
+        {cover && (
+          <StoryImage
+            image={cover}
+            alt=""
+            sizes="160px"
+            eager
+            className="shadow-paper mx-auto mb-5 w-40 rounded-2xl border border-line"
+          />
+        )}
         <p className="eyebrow text-wine">
           {story.themeVi} · {story.origin === "vn" ? "Truyện Việt Nam" : "Truyện phương Tây"} · {story.level}
         </p>

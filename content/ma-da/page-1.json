@@ -5,6 +5,8 @@
   "titleVi": "Chiếc áo đỏ",
   "level": "A2",
   "chatTitle": "Nam 🏊",
+  "scene": { "src": "ma-da/village-river", "alt": "A small village by a big river in summer." },
+  "mood": "water",
   "characters": {
     "nam": {
       "name": "Nam",
@@ -17,6 +19,7 @@
   },
   "vocab": {
     "river": {
+      "image": "ma-da/word-river",
       "en": "a long line of water that flows to the sea",
       "vi": "sông; dòng sông",
       "ipa": "/ˈrɪvɚ/"
@@ -162,6 +165,7 @@
     },
     {
       "id": "n11",
+      "image": { "src": "ma-da/shirt-rock", "alt": "A wet shirt lies on a big rock by the river." },
       "type": "message",
       "from": "nam",
       "text": "It's a shirt. Hung's red shirt 😨",
@@ -169,6 +173,7 @@
     },
     {
       "id": "end",
+      "image": "ma-da/ripples",
       "type": "cliffhanger",
       "from": "nam",
       "text": "And it's wet.",

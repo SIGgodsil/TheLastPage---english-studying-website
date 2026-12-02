@@ -5,6 +5,8 @@
   "titleVi": "Hai hồn ma",
   "level": "A2",
   "chatTitle": "Village chat 🏮",
+  "scene": { "src": "kapok-tree/kapok-moon", "alt": "The kapok tree under the moon. Two small pale shapes stand nearby." },
+  "mood": "incense",
   "characters": {
     "mrsTu": {
       "name": "Mrs. Tu",
@@ -26,6 +28,7 @@
       "ipa": "/priːst/"
     },
     "sword": {
+      "image": "kapok-tree/word-sword",
       "en": "a long, sharp knife for fighting",
       "vi": "thanh gươm; thanh kiếm",
       "ipa": "/sɔːrd/"
@@ -110,6 +113,7 @@
     },
     {
       "id": "j1",
+      "image": { "src": "kapok-tree/priest", "alt": "An old priest raises his long sword at night." },
       "type": "message",
       "from": "minh",
       "text": "He has magic papers and a long [[sword]].",

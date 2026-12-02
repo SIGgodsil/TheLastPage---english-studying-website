@@ -5,6 +5,8 @@
   "titleVi": "Căn phòng bí mật",
   "level": "A2",
   "chatTitle": "Anna 💍",
+  "scene": { "src": "bluebeard/small-door", "alt": "A small door at the end of a long stone hall." },
+  "mood": "candle",
   "characters": {
     "anna": {
       "name": "Anna",
@@ -120,6 +122,7 @@
     },
     {
       "id": "n8",
+      "image": { "src": "bluebeard/key-spot", "alt": "The small key with a dark spot on it." },
       "type": "message",
       "from": "anna",
       "text": "There's a red [[spot]] on it. It won't go away!",
@@ -174,6 +177,7 @@
     },
     {
       "id": "end",
+      "image": "bluebeard/tower",
       "type": "cliffhanger",
       "from": "anna",
       "text": "Oh no. Bluebeard is home early.",

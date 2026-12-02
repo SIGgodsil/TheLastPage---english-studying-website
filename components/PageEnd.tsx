@@ -1,5 +1,8 @@
+"use client";
+
 import Link from "next/link";
 import { lastPageHref, pageHref } from "@/lib/links";
+import { useImages } from "./ImagesContext";
 import ShadowPractice from "./ShadowPractice";
 import StreakLine from "./StreakLine";
 
@@ -11,13 +14,27 @@ type Props = {
   nextTitle?: string;
   /** This page's shadow line, offered once more before moving on. */
   shadow?: { nodeId: string; text: string; vi: string; names: string[] };
+  /** The cliffhanger's picture, shown blurred: the next page reveals it. */
+  teaser?: string;
 };
 
 /** The "next page" screen shown under the cliffhanger. */
-export default function PageEnd({ storyId, pageNumber, totalPages, nextTitle, shadow }: Props) {
+export default function PageEnd({ storyId, pageNumber, totalPages, nextTitle, shadow, teaser }: Props) {
   const isLast = pageNumber >= totalPages;
+  const image = useImages().get(teaser);
   return (
     <div className="flex flex-col items-center gap-3 py-1 text-center">
+      {image && (
+        // Only the tiny blurred placeholder: nothing to download, and nothing given away.
+        <div
+          aria-hidden
+          className="relative h-20 w-full overflow-hidden rounded-2xl border border-line"
+          style={{ backgroundImage: `url("${image.blur}")`, backgroundSize: "cover", backgroundPosition: "center" }}
+        >
+          <div className="absolute inset-0 backdrop-blur-[6px]" />
+          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_30%,rgb(43_36_32/0.25)_100%)]" />
+        </div>
+      )}
       <p className="eyebrow text-wine">
         Hết trang {pageNumber}/{totalPages}
       </p>

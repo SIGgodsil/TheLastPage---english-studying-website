@@ -5,6 +5,8 @@
   "titleVi": "Chiếc chìa khóa nhỏ",
   "level": "A2",
   "chatTitle": "Anna 💍",
+  "scene": { "src": "bluebeard/castle", "alt": "An old drawing: a big castle on a dark hill." },
+  "mood": "candle",
   "characters": {
     "anna": {
       "name": "Anna",
@@ -37,11 +39,13 @@
       "ipa": "/trɪp/"
     },
     "key": {
+      "image": "bluebeard/word-key",
       "en": "a small metal thing that opens a lock",
       "vi": "chìa khóa",
       "ipa": "/kiː/"
     },
     "hall": {
+      "image": "bluebeard/word-hall",
       "en": "a long, narrow space between rooms",
       "vi": "hành lang",
       "ipa": "/hɑːl/",
@@ -51,6 +55,7 @@
   "nodes": [
     {
       "id": "n1",
+      "image": { "src": "bluebeard/treasure", "alt": "An old drawing: a rich room full of gold and silver." },
       "type": "narration",
       "text": "Long ago. A very [[rich]] man lives in a big castle.",
       "vi": "Ngày xưa. Một người đàn ông rất giàu sống trong một tòa lâu đài lớn."
@@ -119,6 +124,7 @@
     },
     {
       "id": "n5",
+      "image": { "src": "bluebeard/keys", "alt": "A ring of old keys and one small key." },
       "type": "message",
       "from": "anna",
       "text": "He gave me a big bunch of [[keys|key]] 🔑",
@@ -192,6 +198,7 @@
     },
     {
       "id": "end",
+      "image": "bluebeard/small-door",
       "type": "cliffhanger",
       "text": "The little [[key]] is in her hand.",
       "vi": "Chiếc chìa khóa nhỏ nằm trong tay cô."

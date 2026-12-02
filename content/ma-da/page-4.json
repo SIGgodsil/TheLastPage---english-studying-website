@@ -5,6 +5,8 @@
   "titleVi": "“Một người phải ở lại”",
   "level": "A2",
   "chatTitle": "Nam 🏊",
+  "scene": { "src": "ma-da/under-water", "alt": "Under the river. Light comes down from far above." },
+  "mood": "water",
   "characters": {
     "grandma": {
       "name": "Grandma",
@@ -128,6 +130,7 @@
     },
     {
       "id": "n10",
+      "image": { "src": "ma-da/two-boys", "alt": "A memory: two boys sit on a rock in the summer sun." },
       "type": "narration",
       "text": "He feels sad for his friend.",
       "vi": "Cậu thấy thương bạn mình.",

@@ -5,6 +5,8 @@
   "titleVi": "“Ông không phải cha tôi”",
   "level": "A2",
   "chatTitle": "Truong Sinh",
+  "scene": { "src": "nam-xuong/grave-hill", "alt": "A father holds out his arms. The little boy turns away." },
+  "mood": "moon",
   "characters": {
     "truongSinh": {
       "name": "Truong Sinh",
@@ -169,6 +171,7 @@
     },
     {
       "id": "end",
+      "image": "nam-xuong/river",
       "type": "cliffhanger",
       "text": "He walks home fast. His face is dark and angry.",
       "vi": "Anh đi thật nhanh về nhà. Mặt anh tối sầm, giận dữ.",

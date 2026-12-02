@@ -5,6 +5,8 @@
   "titleVi": "Bữa tiệc",
   "level": "A2",
   "chatTitle": "Ichabod 📚",
+  "scene": { "src": "sleepy-hollow/party", "alt": "An old drawing: people dance at a big party." },
+  "mood": "candle",
   "characters": {
     "ichabod": {
       "name": "Ichabod Crane",
@@ -17,6 +19,7 @@
   },
   "vocab": {
     "bridge": {
+      "image": "sleepy-hollow/word-bridge",
       "en": "a road that goes over a river",
       "vi": "cây cầu",
       "ipa": "/brɪdʒ/"
@@ -38,6 +41,7 @@
     },
     {
       "id": "n2",
+      "image": { "src": "sleepy-hollow/fireside", "alt": "An old drawing: people tell ghost stories by the fire." },
       "type": "narration",
       "text": "Late at night, people tell ghost stories by the fire.",
       "vi": "Đêm khuya, mọi người kể chuyện ma bên đống lửa.",
@@ -167,6 +171,7 @@
     },
     {
       "id": "j2",
+      "image": { "src": "sleepy-hollow/night-road", "alt": "A man rides alone on a dark road under big trees." },
       "type": "narration",
       "text": "Midnight. Ichabod rides home alone on his old horse, Gunpowder.",
       "vi": "Nửa đêm. Ichabod cưỡi con ngựa già Gunpowder về nhà một mình.",
@@ -182,6 +187,7 @@
     },
     {
       "id": "end",
+      "image": "sleepy-hollow/rider-meet",
       "type": "cliffhanger",
       "from": "ichabod",
       "text": "Wait. I can hear another horse behind me…",

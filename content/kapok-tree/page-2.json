@@ -5,6 +5,8 @@
   "titleVi": "Ngôi nhà dưới gốc gạo",
   "level": "A2",
   "chatTitle": "Ngo 🍵",
+  "scene": { "src": "kapok-tree/kapok-night", "alt": "A tall kapok tree stands alone in the field at night." },
+  "mood": "moon",
   "characters": {
     "ngo": {
       "name": "Ngo",
@@ -13,12 +15,14 @@
   },
   "vocab": {
     "kapok tree": {
+      "image": "kapok-tree/word-kapok-tree",
       "en": "a very tall tree with big red flowers",
       "vi": "cây gạo",
       "ipa": "/ˈkeɪpɑːk triː/",
       "ipaCheck": true
     },
     "coffin": {
+      "image": "kapok-tree/word-coffin",
       "en": "a long box for a dead body",
       "vi": "quan tài",
       "ipa": "/ˈkɑːfɪn/",
@@ -124,6 +128,7 @@
     },
     {
       "id": "n7",
+      "image": { "src": "kapok-tree/coffin", "alt": "An old coffin in the long grass." },
       "type": "message",
       "from": "ngo",
       "text": "There's only a [[coffin]].",
@@ -179,6 +184,7 @@
     },
     {
       "id": "end",
+      "image": "kapok-tree/door-lamp",
       "type": "cliffhanger",
       "text": "A [[pale]] hand comes out and holds his [[sleeve]].",
       "vi": "Một bàn tay nhợt nhạt thò ra và nắm lấy tay áo chàng.",

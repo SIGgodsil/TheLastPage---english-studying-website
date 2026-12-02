@@ -5,6 +5,8 @@
   "titleVi": "Chị Anne",
   "level": "A2",
   "chatTitle": "Anna & Anne 🏰",
+  "scene": { "src": "bluebeard/tower", "alt": "The castle tower against a pale sky." },
+  "mood": "fog",
   "characters": {
     "anna": {
       "name": "Anna",
@@ -21,6 +23,7 @@
   },
   "vocab": {
     "tower": {
+      "image": "bluebeard/word-tower",
       "en": "a tall, narrow part of a castle",
       "vi": "tòa tháp",
       "ipa": "/ˈtaʊɚ/"
@@ -183,6 +186,7 @@
     },
     {
       "id": "end",
+      "image": "bluebeard/dust-road",
       "type": "cliffhanger",
       "text": "He starts to climb the stairs with a long sword.",
       "vi": "Hắn bắt đầu leo cầu thang với một thanh gươm dài.",

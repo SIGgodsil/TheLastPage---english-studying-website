@@ -5,6 +5,8 @@
   "titleVi": "Cánh cửa mở (2 giờ sáng)",
   "level": "A2",
   "chatTitle": "Toll-house night 🏚️",
+  "scene": { "src": "toll-house/kitchen-circle", "alt": "Three friends sit in a circle around a candle." },
+  "mood": "candle",
   "characters": {
     "jack": {
       "name": "Jack",
@@ -25,6 +27,7 @@
   },
   "vocab": {
     "circle": {
+      "image": "toll-house/word-circle",
       "en": "a round shape, like the letter O",
       "vi": "vòng tròn",
       "ipa": "/ˈsɝːkəl/"
@@ -92,6 +95,7 @@
     },
     {
       "id": "j1",
+      "image": { "src": "toll-house/door-ajar", "alt": "The kitchen door is a little open. The hall is dark." },
       "type": "narration",
       "text": "Two o'clock. The kitchen door opens slowly by itself.",
       "vi": "Hai giờ sáng. Cửa bếp từ từ tự mở ra.",
@@ -174,6 +178,7 @@
     },
     {
       "id": "end",
+      "image": "toll-house/match-candle",
       "type": "cliffhanger",
       "text": "In the dark, Jack's hand slips away.",
       "vi": "Trong bóng tối, bàn tay Jack tuột mất.",

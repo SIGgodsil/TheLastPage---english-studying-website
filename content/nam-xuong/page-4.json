@@ -5,6 +5,8 @@
   "titleVi": "Người thiếu phụ trên sông",
   "level": "A2",
   "chatTitle": "Nam Xuong village",
+  "scene": { "src": "nam-xuong/storm-boat", "alt": "A small boat on a big, rough sea in the rain." },
+  "mood": "water",
   "characters": {
     "phanLang": {
       "name": "Phan Lang",
@@ -110,6 +112,7 @@
     },
     {
       "id": "n7",
+      "image": { "src": "nam-xuong/hairpin", "alt": "A golden hairpin on a soft cloth." },
       "type": "message",
       "from": "vuNuong",
       "text": "My friend, I gave Phan Lang my golden hairpin. Give it to my husband.",
@@ -173,6 +176,7 @@
     },
     {
       "id": "n10",
+      "image": { "src": "nam-xuong/dragon-boat", "alt": "A beautiful boat with bright flags on the misty river." },
       "type": "narration",
       "text": "Suddenly, a beautiful boat appears on the water. Its flags are bright in the wind.",
       "vi": "Bỗng một con thuyền lộng lẫy hiện ra trên mặt nước. Cờ bay rực rỡ trong gió.",

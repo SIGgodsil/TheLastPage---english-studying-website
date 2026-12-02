@@ -5,6 +5,8 @@
   "titleVi": "Kỵ sĩ không có đầu",
   "level": "A2",
   "chatTitle": "Ichabod 📚",
+  "scene": { "src": "sleepy-hollow/rider-meet", "alt": "An old drawing: a big dark rider meets Ichabod on the road." },
+  "mood": "moon",
   "characters": {
     "ichabod": {
       "name": "Ichabod Crane",
@@ -74,6 +76,7 @@
     },
     {
       "id": "n3",
+      "image": { "src": "sleepy-hollow/moon-trees", "alt": "Tall dark trees under the moon." },
       "type": "narration",
       "text": "Then the moon comes out. Ichabod sees the [[rider]] clearly.",
       "vi": "Rồi trăng ló ra. Ichabod nhìn rõ kỵ sĩ.",
@@ -149,6 +152,7 @@
     },
     {
       "id": "end",
+      "image": "sleepy-hollow/bridge-church",
       "type": "cliffhanger",
       "from": "ichabod",
       "text": "I made it! Now I'm turning around to look…",

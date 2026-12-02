@@ -1,0 +1,84 @@
+{
+  "toll-house-road": {
+    "file": "toll-house-road.svg",
+    "role": "scene"
+  },
+  "stairs-dark": {
+    "file": "stairs-dark.svg",
+    "role": "scene"
+  },
+  "kitchen-circle": {
+    "file": "kitchen-circle.svg",
+    "role": "scene"
+  },
+  "match-candle": {
+    "file": "match-candle.svg",
+    "role": "scene"
+  },
+  "candles-cards": {
+    "file": "candles-cards.svg",
+    "role": "photo"
+  },
+  "empty-room": {
+    "file": "empty-room.svg",
+    "role": "photo"
+  },
+  "door-ajar": {
+    "file": "door-ajar.svg",
+    "role": "photo"
+  },
+  "long-hall": {
+    "file": "long-hall.svg",
+    "role": "photo"
+  },
+  "cover": {
+    "file": "pd/pd-owen-1.gif",
+    "role": "cover",
+    "crop": [
+      0,
+      0,
+      1,
+      0.93
+    ]
+  },
+  "word-empty": {
+    "file": "empty-room.svg",
+    "role": "word",
+    "crop": [
+      0.05,
+      0.1,
+      0.6,
+      0.8
+    ]
+  },
+  "word-upstairs": {
+    "file": "stairs-dark.svg",
+    "role": "word",
+    "crop": [
+      0.1,
+      0,
+      0.667,
+      1
+    ]
+  },
+  "word-circle": {
+    "file": "kitchen-circle.svg",
+    "role": "word",
+    "crop": [
+      0.17,
+      0.1,
+      0.667,
+      0.9
+    ]
+  },
+  "word-match": {
+    "file": "match-candle.svg",
+    "role": "word",
+    "crop": [
+      0.25,
+      0.2,
+      0.6,
+      0.8
+    ]
+  }
+}
