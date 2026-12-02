@@ -52,6 +52,7 @@ An array, one entry per story:
 | `pages` | number | number of chat pages (not counting the Last Page) |
 | `intro` | object | Vietnamese, shown on the story's intro screen (`/story/<id>`) before page 1, with no spoilers: `settingVi` (where and when), `summaryVi` (the set-up, 2–4 sentences), `roleVi` (who the learner is), `viewVi` (whose messages the learner reads, and what they cannot see) |
 | `order` | number | position on the map |
+| `cover` | image key, optional | `"<story-id>/cover"`, a 3:4 picture shown on the shelf card, the intro screen and shared endings (see 6.6) |
 
 ### 6.2 Page files (`page-N.json`)
 
@@ -63,6 +64,8 @@ An array, one entry per story:
   "titleVi": "Vị khách trong mưa",
   "level": "A2",
   "chatTitle": "Herbert",                       // chat header: a person or a group
+  "scene": { "src": "monkeys-paw/house-rain", "alt": "A small house on a rainy night." }, // optional, see 6.6
+  "mood": "rain",                               // optional quiet background: rain, fog, candle, moon, water, incense, lamp
   "characters": {                               // everyone who speaks on this page
     "herbert": { "name": "Herbert", "emoji": "😄" }
   },
@@ -76,6 +79,7 @@ An array, one entry per story:
 - Character ids are camelCase (`mrsWhite`). The learner is never a character: the learner's lines come from `choice` options.
 - **Vocab entries:** `en` (simple definition, max 10 words), `vi` (natural Vietnamese), `ipa` (American IPA between slashes, Cambridge US style: `/e/` in *spell*, `ː` for long vowels, `/ɚ/` for unstressed *-er* as in *river* `/ˈrɪvɚ/`, `/ɝː/` for stressed *er* as in *burn* `/bɝːn/`). Add `"ipaCheck": true` when a human should verify the IPA.
 - A word is defined only on the page where it first appears. Later pages still mark it; the app looks the definition up from earlier pages.
+- A concrete vocab word may have `"image": "<story-id>/word-<word>"`: a small square picture on the key-words card and in the word popover.
 
 ### 6.3 Nodes
 
@@ -83,12 +87,12 @@ Nodes play **in array order**, starting at `nodes[0]`. A node with `next` jumps 
 
 | Type | Fields | Shown as |
 |---|---|---|
-| `message` | `from`, `text`, `vi?`, `voice?`, `next?` | a chat bubble from a character. `voice: true` shows it as a voice note with its transcript (e.g. Herbert records Morris) |
-| `narration` | `text`, `vi?`, `next?` | a short scene line between messages, **centred, italic and muted**, with no bubble or avatar. Never uses emoji. Example: *Midnight. The candle goes out.* |
+| `message` | `from`, `text`, `vi?`, `voice?`, `image?`, `next?` | a chat bubble from a character. `voice: true` shows it as a voice note with its transcript (e.g. Herbert records Morris). `image` shows a photo the character sends, at the top of the bubble |
+| `narration` | `text`, `vi?`, `image?`, `next?` | a short scene line between messages, **centred, italic and muted**, with no bubble or avatar. Never uses emoji. Example: *Midnight. The candle goes out.* `image` shows a picture just above the line |
 | `choice` | `prompt` (vi), `hint` (vi), `options[]` (`text`, `vi?`, `next`) | 2–3 reply buttons. The chosen option is sent as the learner's own message. Wrong choices are never punished: every option leads on and the branches rejoin within 1–3 nodes |
 | `shadow` | `from`, `text`, `vi`, `voice?`, `next?` | the character's line as a bubble, plus a 🎙️ button to repeat it aloud. 4–9 words |
 | `free-reply` | `prompt` (vi), `hint` (vi), `sample`, `level?`, `next?` | an optional (B1) typed reply, with `sample` as the last hint tier |
-| `cliffhanger` | `from?`, `text`, `vi?`, `voice?` | the page's last line. With `from` it is a bubble; without it, a narration-style line. Followed by the "next page" screen |
+| `cliffhanger` | `from?`, `text`, `vi?`, `voice?`, `image?` | the page's last line. With `from` it is a bubble; without it, a narration-style line. Followed by the "next page" screen. `image` (a key, no alt) is shown there only as a blurred teaser; make it the next page's `scene` so it opens sharp there |
 
 ### 6.4 Text markup
 
@@ -110,7 +114,17 @@ Nodes play **in array order**, starting at `nodes[0]`. A node with `next` jumps 
 | `modelEndings` | two **new** endings: `{ "level": "A2", "text" }` (60–80 words), then `{ "level": "B1", "text" }` (100–130 words) |
 | `authorNote` | the original ending, for writers only. **Never shown to learners** |
 
-### 6.6 Writing rules (summary)
+### 6.6 Images
+
+Pictures never change the flow: they are optional fields on lines that already exist, with no new node type and no extra tap. Full plan: `docs/TASK-IMAGES.md`; style: `docs/DESIGN.md` ("Images").
+
+- **Keys** look like `"<story-id>/<name>"`. An image with text has `{ "src": key, "alt": "…" }`, where `alt` is plain A2 English of at most 15 words.
+- **Where:** a page `scene` at the top of the chat; at most 2 chat images a page (`message` or `narration`), never on two nodes in a row, never before the line that reveals what they show; a cliffhanger teaser; a vocab `image`; the story `cover`.
+- **Making them:** sources live in `art-src/<story-id>/` (our own drawings as `draw.mjs` → `.svg`, old public-domain plates as raw scans, which are git-ignored). `art-src/<story-id>/images.json` has one recipe per picture (`file`, `role`, optional `crop`, `levels`, `gamma`, `quality`). Run `node art-src/_kit/draw.mjs [story-id]` then `npm run images [-- story-id]`: it writes `public/img/<story-id>/<name>-<width>.webp`, the share card `og.jpg` and `lib/image-manifest.json`.
+- **Credits:** every key needs an entry in `content/credits.json` (`artist`, `title`, `year?`, `source`, `licence`); the script stops without one. They are listed on `/credits`.
+- **Checks:** `check-content.mjs` fails on a key that is not built or has no credit, and on a page whose pictures weigh more than 250 KB.
+
+### 6.7 Writing rules (summary)
 
 Per page: 12–15 `message` + `narration` nodes in total, 1–2 `choice` nodes with 2 options each, 1 `shadow`, 1 `cliffhanger` at the end. Messages are 1–2 sentences of 6–10 words, mostly present and past simple. Horror is suggested, never graphic. Full style guide: `CONTEXT.md` section 6.
 
@@ -120,6 +134,7 @@ Per page: 12–15 `message` + `narration` nodes in total, 1–2 `choice` nodes w
 - [x] Shadowing with pronunciation feedback via the Web Speech API (see `docs/TASK-SHADOWING.md`; voices pre-made with ElevenLabs)
 - [x] **The Last Page** screen: write an ending, get feedback, share it by link (see `docs/TASK-LAST-PAGE.md`)
 - [x] Daily streaks and daily missions (see `docs/TASK-STREAK.md`)
+- [x] Story images: covers, scene pictures, photos sent in the chat, ambience, with no change to the app flow (see `docs/TASK-IMAGES.md`)
 - [ ] In-app waiting messages from characters
 - [x] Content: 10 A2 ghost stories converted to chat JSON, plus `content/stories.json`
 - [ ] Community page to read and vote on endings

@@ -1,0 +1,117 @@
+{
+  "valley": {
+    "file": "valley.svg",
+    "role": "scene"
+  },
+  "bridge-church": {
+    "file": "bridge-church.svg",
+    "role": "scene"
+  },
+  "night-road": {
+    "file": "night-road.svg",
+    "role": "photo"
+  },
+  "moon-trees": {
+    "file": "moon-trees.svg",
+    "role": "photo"
+  },
+  "cover": {
+    "file": "cover.svg",
+    "role": "cover"
+  },
+  "school": {
+    "file": "pd/pd-darley-89542.jpg",
+    "role": "photo",
+    "crop": [
+      0.04,
+      0.05,
+      0.92,
+      0.82
+    ],
+    "levels": [
+      0.3,
+      0.8
+    ],
+    "gamma": 1.6
+  },
+  "fireside": {
+    "file": "pd/pd-darley-89543.jpg",
+    "role": "photo",
+    "crop": [
+      0.04,
+      0.05,
+      0.92,
+      0.82
+    ],
+    "levels": [
+      0.3,
+      0.8
+    ],
+    "gamma": 1.6
+  },
+  "katrina": {
+    "file": "pd/pd-darley-89544.jpg",
+    "role": "photo",
+    "crop": [
+      0.04,
+      0.05,
+      0.92,
+      0.82
+    ],
+    "levels": [
+      0.3,
+      0.8
+    ],
+    "gamma": 1.6
+  },
+  "party": {
+    "file": "pd/pd-darley-89545.jpg",
+    "role": "scene",
+    "crop": [
+      0.04,
+      0.05,
+      0.92,
+      0.82
+    ],
+    "levels": [
+      0.3,
+      0.8
+    ],
+    "gamma": 1.6
+  },
+  "rider-meet": {
+    "file": "pd/pd-darley-89546.jpg",
+    "role": "scene",
+    "crop": [
+      0.04,
+      0.05,
+      0.92,
+      0.82
+    ],
+    "levels": [
+      0.3,
+      0.8
+    ],
+    "gamma": 1.6
+  },
+  "word-valley": {
+    "file": "valley.svg",
+    "role": "word",
+    "crop": [
+      0.2,
+      0,
+      0.667,
+      1
+    ]
+  },
+  "word-bridge": {
+    "file": "bridge-church.svg",
+    "role": "word",
+    "crop": [
+      0.2,
+      0.15,
+      0.6,
+      0.85
+    ]
+  }
+}

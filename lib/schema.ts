@@ -50,6 +50,47 @@ const ViText = z
   .min(1)
   .refine((s) => !s.includes("[["), "Vietnamese text must not contain [[vocab]] marks");
 
+// ---------- Images (docs/TASK-IMAGES.md) ----------
+// Images are optional extras on things that already exist: they never add a
+// node, a step or a screen. A key is "<story-id>/<name>"; the files and sizes
+// come from lib/image-manifest.json (made by scripts/build-images.mjs).
+
+export const ImageKey = z
+  .string()
+  .regex(/^[a-z][a-z0-9-]*\/[a-z0-9][a-z0-9-]*$/, 'image key must look like "story-id/name"');
+
+/** An image with its English description (A2, at most 15 words), read by screen readers. */
+export const ImageRefSchema = z.object({
+  src: ImageKey,
+  alt: z
+    .string()
+    .min(1)
+    .refine((s) => s.trim().split(/\s+/).length <= 15, "alt: max 15 words"),
+});
+
+export type ImageRef = z.infer<typeof ImageRefSchema>;
+
+/** content/credits.json: where every image comes from, keyed by image key. */
+export const CreditsSchema = z.record(
+  ImageKey,
+  z.object({
+    /** Who made it: an artist's name, or "The Last Page" for our own drawings. */
+    artist: z.string().min(1),
+    /** The original work it comes from, e.g. a book and its plate. */
+    title: z.string().min(1),
+    year: z.string().optional(),
+    /** A URL to the scan, or "original" for our own drawings. */
+    source: z.string().min(1),
+    licence: z.string().min(1),
+  }),
+);
+
+export type Credits = z.infer<typeof CreditsSchema>;
+
+/** The quiet CSS ambience behind a page's chat. */
+export const PAGE_MOODS = ["rain", "fog", "candle", "moon", "water", "incense", "lamp"] as const;
+export type PageMood = (typeof PAGE_MOODS)[number];
+
 export const VocabEntrySchema = z.object({
   /** Simple English definition, max 10 words. */
   en: z
@@ -61,6 +102,8 @@ export const VocabEntrySchema = z.object({
   ipa: z.string().regex(/^\/[^/\s][^/]*\/$/, 'IPA must look like "/wɪʃ/"'),
   /** True when a human should verify the IPA. */
   ipaCheck: z.boolean().optional(),
+  /** A small picture of the word (concrete words only), on the word card and in the popover. */
+  image: ImageKey.optional(),
 });
 
 export const CharacterSchema = z.object({
@@ -83,6 +126,8 @@ export const MessageNodeSchema = z.object({
   vi: ViText.optional(),
   /** Shown as a voice note (e.g. Herbert records Morris talking). */
   voice: z.boolean().optional(),
+  /** A photo the character sends with this message, shown in the bubble above the text. */
+  image: ImageRefSchema.optional(),
   next: NodeId.optional(),
   /** A short Vietnamese note on a sentence pattern or idiom in this line (not a translation). */
   noteVi: ViText.optional(),
@@ -93,6 +138,8 @@ export const NarrationNodeSchema = z.object({
   type: z.literal("narration"),
   text: StoryText,
   vi: ViText.optional(),
+  /** A scene picture shown just above the line. */
+  image: ImageRefSchema.optional(),
   next: NodeId.optional(),
   /** A short Vietnamese note on a sentence pattern or idiom in this line (not a translation). */
   noteVi: ViText.optional(),
@@ -149,6 +196,11 @@ export const CliffhangerNodeSchema = z.object({
   voice: z.boolean().optional(),
   /** A short Vietnamese note on a sentence pattern or idiom in this line (not a translation). */
   noteVi: ViText.optional(),
+  /**
+   * A picture shown blurred on the end-of-page screen. When the next page's
+   * `scene` is the same image, it opens sharp there: the reveal.
+   */
+  image: ImageKey.optional(),
 });
 
 export const NodeSchema = z.discriminatedUnion("type", [
@@ -198,6 +250,10 @@ export const PageSchema = z
     characters: z.record(CharacterId, CharacterSchema),
     /** Words first introduced on this page, keyed by base form (lowercase). */
     vocab: z.record(z.string().regex(/^[a-z][a-z' -]*$/), VocabEntrySchema),
+    /** A wide picture at the top of the chat, above the first line. */
+    scene: ImageRefSchema.optional(),
+    /** A quiet CSS ambience layer behind the chat. */
+    mood: z.enum(PAGE_MOODS).optional(),
     /** Play starts at nodes[0]. */
     nodes: z.array(NodeSchema).min(2),
   })
@@ -249,6 +305,13 @@ export const PageSchema = z
     visit(0);
     nodes.forEach((n, i) => {
       if (!seen.has(i)) issue(`node "${n.id}" can never be reached`, ["nodes", i]);
+    });
+
+    // Images in the chat: at most 2 a page, never on two nodes in a row
+    const pictured = nodes.flatMap((n, i) => ((n.type === "message" || n.type === "narration") && n.image ? [i] : []));
+    if (pictured.length > 2) issue(`a page has at most 2 chat images (found ${pictured.length})`);
+    pictured.forEach((i, k) => {
+      if (k > 0 && pictured[k - 1] === i - 1) issue(`"${nodes[i].id}": no images on two nodes in a row`, ["nodes", i]);
     });
   });
 
@@ -314,6 +377,8 @@ export const StoryMetaSchema = z.object({
   level: Level,
   pages: z.number().int().min(1),
   order: z.number().int().min(1),
+  /** The story's cover picture (3:4), on the shelf, the intro and shared endings. */
+  cover: ImageKey.optional(),
   /** Shown before page 1, in Vietnamese, without spoiling the ending. */
   intro: z.object({
     /** Where and when, in one line. */

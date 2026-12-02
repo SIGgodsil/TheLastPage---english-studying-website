@@ -42,3 +42,13 @@ next-env.d.ts
 
 # local-only files
 /spec-kit-main.zip
+
+# raw image sources: only the recipes (images.json) and our own SVG drawings
+# are committed; downloaded scans stay local (see docs/TASK-IMAGES.md, D5)
+/art-src/**/*.jpg
+/art-src/**/*.jpeg
+/art-src/**/*.png
+/art-src/**/*.tif
+/art-src/**/*.tiff
+/art-src/**/*.webp
+/art-src/**/*.gif

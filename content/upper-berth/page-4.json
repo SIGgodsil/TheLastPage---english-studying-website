@@ -5,6 +5,8 @@
   "titleVi": "Thứ trên giường tầng trên",
   "level": "A2",
   "chatTitle": "Brisbane 🎩",
+  "scene": { "src": "upper-berth/lamp-cabin", "alt": "The captain holds up a lamp in the dark cabin." },
+  "mood": "lamp",
   "characters": {
     "brisbane": {
       "name": "Brisbane",

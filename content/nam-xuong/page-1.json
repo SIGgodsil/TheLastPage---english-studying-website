@@ -5,6 +5,8 @@
   "titleVi": "Cái bóng trên tường",
   "level": "A2",
   "chatTitle": "Vu Nuong 🌸",
+  "scene": { "src": "nam-xuong/village", "alt": "A quiet village gate among bamboo, long ago." },
+  "mood": "lamp",
   "characters": {
     "vuNuong": {
       "name": "Vu Nuong",
@@ -32,6 +34,7 @@
       "ipa": "/wɔːr/"
     },
     "shadow": {
+      "image": "nam-xuong/word-shadow",
       "en": "the dark shape your body makes in the light",
       "vi": "cái bóng",
       "ipa": "/ˈʃædoʊ/"
@@ -108,6 +111,7 @@
     },
     {
       "id": "n6",
+      "image": { "src": "nam-xuong/soldier-road", "alt": "A soldier walks away down a long road. His wife watches." },
       "type": "message",
       "from": "vuNuong",
       "text": "He left for the [[war]] today. I cried at the gate.",
@@ -165,6 +169,7 @@
     },
     {
       "id": "n13",
+      "image": { "src": "nam-xuong/shadow-wall", "alt": "A mother and child sit by a lamp. Her shadow is on the wall." },
       "type": "message",
       "from": "vuNuong",
       "text": "Tonight I pointed at my [[shadow]] on the wall.",
@@ -173,6 +178,7 @@
     },
     {
       "id": "end",
+      "image": "nam-xuong/grave-hill",
       "type": "cliffhanger",
       "from": "vuNuong",
       "text": "“Look,” I said. “That is your father.” 🌙",

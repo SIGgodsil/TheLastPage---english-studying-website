@@ -5,6 +5,8 @@
   "titleVi": "Bụi trên đường",
   "level": "A2",
   "chatTitle": "Anna & Anne 🏰",
+  "scene": { "src": "bluebeard/dust-road", "alt": "A cloud of dust on the long road." },
+  "mood": "fog",
   "characters": {
     "anna": {
       "name": "Anna",
@@ -101,6 +103,7 @@
     },
     {
       "id": "n6",
+      "image": { "src": "bluebeard/riders", "alt": "An old drawing: two riders come fast on the road." },
       "type": "message",
       "from": "anne",
       "text": "Two riders! Two riders on the road!",

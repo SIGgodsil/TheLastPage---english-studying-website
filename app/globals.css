@@ -169,6 +169,179 @@ body {
   }
 }
 
+/*
+ * Ambience: a faint scene layer behind a page's chat (docs/TASK-IMAGES.md,
+ * tier C). CSS only, ink and warm light at low strength so text stays easy to
+ * read, and only transform/opacity animate. Under reduced motion the global
+ * rule below stops every animation, so each layer rests still.
+ */
+.ambience {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+.ambience > span {
+  position: absolute;
+  inset: 0;
+  will-change: transform, opacity;
+}
+
+/* Rain: two sheets of short slanted streaks under an overcast sky. */
+.ambience-rain {
+  background: linear-gradient(to bottom, rgb(43 36 32 / 0.07), transparent 45%);
+}
+.ambience-rain > span {
+  top: -160px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='160'%3E%3Cg stroke='%232B2420' stroke-opacity='.18' stroke-width='1' stroke-linecap='round'%3E%3Cpath d='M12 6l-3 15M50 42l-3 15M92 18l-3 15M31 92l-3 15M77 122l-3 15M109 80l-3 15M62 140l-3 12'/%3E%3C/g%3E%3C/svg%3E");
+  animation: rain-fall 0.8s linear infinite;
+}
+.ambience-rain > span + span {
+  background-size: 190px 250px;
+  opacity: 0.55;
+  animation-duration: 1.3s;
+}
+@keyframes rain-fall {
+  to {
+    transform: translate(-34px, 160px);
+  }
+}
+
+/* Fog: soft grey banks drifting across. */
+.ambience-fog > span {
+  right: -60%;
+  background:
+    radial-gradient(ellipse 45% 22% at 25% 72%, rgb(43 36 32 / 0.075), transparent 70%),
+    radial-gradient(ellipse 40% 18% at 70% 38%, rgb(43 36 32 / 0.06), transparent 70%);
+  animation: fog-drift 70s ease-in-out infinite alternate;
+}
+.ambience-fog > span + span {
+  background:
+    radial-gradient(ellipse 50% 20% at 55% 85%, rgb(43 36 32 / 0.07), transparent 70%),
+    radial-gradient(ellipse 35% 16% at 15% 25%, rgb(43 36 32 / 0.05), transparent 70%);
+  animation-duration: 95s;
+  animation-direction: alternate-reverse;
+}
+@keyframes fog-drift {
+  to {
+    transform: translateX(-35%);
+  }
+}
+
+/* Candle: a warm glow from below that flickers, dark corners. */
+.ambience-candle > span {
+  background: radial-gradient(circle at 50% 105%, rgb(214 150 70 / 0.2), transparent 62%);
+  animation: flicker 3.2s ease-in-out infinite;
+}
+.ambience-candle > span + span {
+  background: radial-gradient(ellipse at 50% 60%, transparent 55%, rgb(43 36 32 / 0.12) 100%);
+  animation: none;
+}
+@keyframes flicker {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  22% {
+    opacity: 0.82;
+  }
+  40% {
+    opacity: 0.95;
+  }
+  63% {
+    opacity: 0.78;
+  }
+  80% {
+    opacity: 0.97;
+  }
+}
+
+/* Moon: a pale moon high on the right of a darker sky. */
+.ambience-moon > span {
+  background: linear-gradient(to bottom, rgb(43 36 32 / 0.09), transparent 50%);
+}
+.ambience-moon > span + span {
+  background: radial-gradient(
+    circle at 80% 16%,
+    rgb(255 253 248 / 0.95) 0 30px,
+    rgb(255 253 248 / 0.45) 33px,
+    transparent 95px
+  );
+  animation: moon-glow 9s ease-in-out infinite alternate;
+}
+@keyframes moon-glow {
+  to {
+    opacity: 0.7;
+  }
+}
+
+/* Water: slow ripples along the bottom of the screen. */
+.ambience-water > span {
+  top: auto;
+  right: -200px;
+  height: 42%;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='26'%3E%3Cpath d='M0 13 Q25 5 50 13 T100 13 T150 13 T200 13' fill='none' stroke='%232B2420' stroke-opacity='.13' stroke-width='1'/%3E%3C/svg%3E");
+  mask-image: linear-gradient(to bottom, transparent, black 70%);
+  animation: ripple 14s linear infinite;
+}
+.ambience-water > span + span {
+  height: 30%;
+  background-size: 260px 34px;
+  background-position: 60px 10px;
+  opacity: 0.7;
+  animation-duration: 22s;
+  animation-direction: reverse;
+}
+@keyframes ripple {
+  to {
+    transform: translateX(-200px);
+  }
+}
+
+/* Incense: thin smoke rising and fading, a faint warm light. */
+.ambience-incense {
+  background: radial-gradient(circle at 50% 110%, rgb(214 150 70 / 0.1), transparent 55%);
+}
+.ambience-incense > span {
+  left: 12%;
+  right: auto;
+  width: 60px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='320'%3E%3Cpath d='M30 320 C10 270 50 240 30 200 S10 130 30 90 S46 30 30 0' fill='none' stroke='%232B2420' stroke-opacity='.14' stroke-width='1.4'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: bottom;
+  animation: smoke-rise 16s ease-in-out infinite;
+}
+.ambience-incense > span + span {
+  left: auto;
+  right: 10%;
+  animation-delay: -8s;
+  animation-duration: 19s;
+}
+@keyframes smoke-rise {
+  0% {
+    opacity: 0;
+    transform: translateY(30%);
+  }
+  30% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-25%);
+  }
+}
+
+/* Oil lamp: warm light from one side of the room, dark corners. */
+.ambience-lamp > span {
+  background: radial-gradient(circle at 0% 58%, rgb(214 150 70 / 0.18), transparent 58%);
+  animation: flicker 5s ease-in-out infinite;
+}
+.ambience-lamp > span + span {
+  background: radial-gradient(ellipse at 35% 55%, transparent 50%, rgb(43 36 32 / 0.11) 100%);
+  animation: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

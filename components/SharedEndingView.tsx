@@ -2,12 +2,17 @@
 
 import Link from "next/link";
 import { useMemo, useSyncExternalStore } from "react";
+import type { ImageInfo } from "@/lib/images";
 import { introHref } from "@/lib/links";
 import type { StoryMeta } from "@/lib/schema";
 import { decodeShare } from "@/lib/share";
 import { EndingCard } from "./EndingParts";
+import StoryImage from "./StoryImage";
 
-export type SharedStory = Pick<StoryMeta, "id" | "title" | "titleVi" | "origin" | "level">;
+export type SharedStory = Pick<StoryMeta, "id" | "title" | "titleVi" | "origin" | "level"> & {
+  /** The story's cover picture, when it has one. */
+  cover?: ImageInfo;
+};
 
 function subscribeHash(onChange: () => void) {
   window.addEventListener("hashchange", onChange);
@@ -38,6 +43,15 @@ export default function SharedEndingView({ stories }: { stories: SharedStory[] }
       {shared && story ? (
         <>
           <header className="text-center">
+            {story.cover && (
+              <StoryImage
+                image={story.cover}
+                alt=""
+                sizes="144px"
+                eager
+                className="shadow-paper mx-auto mb-5 w-36 rounded-2xl border border-line"
+              />
+            )}
             <p className="eyebrow text-wine">Một đoạn kết mới</p>
             <p className="mt-3 text-muted italic">Một người bạn đã viết lại đoạn kết của</p>
             <h1 className="mt-1 text-[2.2rem] leading-tight">{story.title}</h1>

@@ -6,10 +6,12 @@ import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { z } from "zod";
 import {
+  CreditsSchema,
   DictionarySchema,
   LastPageSchema,
   PageSchema,
   StoriesManifestSchema,
+  type Credits,
   type Dictionary,
   type LastPage,
   type Page,
@@ -69,6 +71,11 @@ export async function loadPages(storyId: string): Promise<Page[] | null> {
   const numbers = Array.from({ length: story.pages }, (_, i) => i + 1);
   const pages = await Promise.all(numbers.map((n) => loadPage(storyId, n)));
   return pages.filter((p): p is Page => p !== null);
+}
+
+/** Where every story image comes from (content/credits.json). */
+export async function loadCredits(): Promise<Credits> {
+  return readJson(CreditsSchema, "credits.json");
 }
 
 /** The tap-any-word dictionary shared by all stories. */

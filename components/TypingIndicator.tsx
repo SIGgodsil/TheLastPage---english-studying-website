@@ -1,9 +1,14 @@
 import Avatar from "./Avatar";
 
-type Props = { name: string; emoji?: string };
+type Props = {
+  name: string;
+  emoji?: string;
+  /** The next message carries a photo: "đang gửi ảnh…" instead of "đang nhập…". */
+  photo?: boolean;
+};
 
 /** "Herbert đang nhập…" with three bouncing dots. */
-export default function TypingIndicator({ name, emoji }: Props) {
+export default function TypingIndicator({ name, emoji, photo }: Props) {
   return (
     <div className="flex items-end gap-2" role="status">
       <div className="w-8 shrink-0">
@@ -17,7 +22,10 @@ export default function TypingIndicator({ name, emoji }: Props) {
             style={{ animationDelay: `${delay}ms` }}
           />
         ))}
-        <span className="sr-only">{name} đang nhập…</span>
+        {photo && <span className="ml-1.5 text-sm text-muted italic">đang gửi ảnh</span>}
+        <span className="sr-only">
+          {name} {photo ? "đang gửi ảnh…" : "đang nhập…"}
+        </span>
       </div>
     </div>
   );

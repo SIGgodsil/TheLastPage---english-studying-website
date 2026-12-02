@@ -5,6 +5,8 @@
   "titleVi": "Vụ cá cược (10 giờ tối)",
   "level": "A2",
   "chatTitle": "Toll-house night 🏚️",
+  "scene": { "src": "toll-house/toll-house-road", "alt": "A lonely old house by the road at dusk." },
+  "mood": "candle",
   "characters": {
     "jack": {
       "name": "Jack",
@@ -30,6 +32,7 @@
       "ipa": "/bet/"
     },
     "empty": {
+      "image": "toll-house/word-empty",
       "en": "with nothing or nobody inside",
       "vi": "trống rỗng; không người",
       "ipa": "/ˈempti/"
@@ -40,6 +43,7 @@
       "ipa": "/ˈhevi/"
     },
     "upstairs": {
+      "image": "toll-house/word-upstairs",
       "en": "on a higher floor of a house",
       "vi": "ở tầng trên",
       "ipa": "/ʌpˈsterz/"
@@ -139,6 +143,7 @@
     },
     {
       "id": "n7",
+      "image": { "src": "toll-house/candles-cards", "alt": "Two candles and some playing cards on the table." },
       "type": "message",
       "from": "white",
       "text": "We have candles, cards and hot coffee ☕"
@@ -191,6 +196,7 @@
     },
     {
       "id": "end",
+      "image": "toll-house/stairs-dark",
       "type": "cliffhanger",
       "from": "meagar",
       "text": "BANG. Did you hear that?! 😨",

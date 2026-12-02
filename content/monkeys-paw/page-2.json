@@ -5,13 +5,15 @@
   "titleVi": "Điều ước đầu tiên",
   "level": "A2",
   "chatTitle": "The Whites 🏠",
+  "scene": { "src": "monkeys-paw/fireside", "alt": "An empty armchair by the fire at midnight." },
+  "mood": "candle",
   "characters": {
     "herbert": { "name": "Herbert", "emoji": "😄" },
     "mrWhite": { "name": "Mr. White", "emoji": "👨" },
     "mrsWhite": { "name": "Mrs. White", "emoji": "👩" }
   },
   "vocab": {
-    "machine": { "en": "a big thing with moving parts that does work", "vi": "máy móc; cỗ máy", "ipa": "/məˈʃiːn/" }
+    "machine": { "en": "a big thing with moving parts that does work", "vi": "máy móc; cỗ máy", "ipa": "/məˈʃiːn/", "image": "monkeys-paw/word-machine" }
   },
   "nodes": [
     {
@@ -121,6 +123,7 @@
     },
     {
       "id": "n11",
+      "image": { "src": "monkeys-paw/factory", "alt": "Big machine wheels in a factory on a bright morning." },
       "type": "message",
       "from": "herbert",
       "text": "Off to work at the factory 🏭 Me and the big [[machine]] again 😅",
@@ -152,6 +155,7 @@
     },
     {
       "id": "end",
+      "image": "monkeys-paw/gate-man",
       "type": "cliffhanger",
       "text": "In the afternoon, a man in a dark suit stops at the gate.",
       "vi": "Buổi chiều, một người đàn ông mặc vest đen dừng lại trước cổng.",

@@ -5,6 +5,8 @@
   "titleVi": "Phán quyết của nhà vua",
   "level": "A2",
   "chatTitle": "Van 🔥",
+  "scene": { "src": "temple-judge/big-doors", "alt": "Two great doors, closed, with lanterns on each side." },
+  "mood": "fog",
   "characters": {
     "van": {
       "name": "Van",
@@ -76,6 +78,7 @@
     },
     {
       "id": "n4",
+      "image": { "src": "temple-judge/letter-seal", "alt": "A letter with a seal on the table." },
       "type": "narration",
       "text": "The [[messenger]] comes in with a letter from Tan Vien.",
       "vi": "Người đưa tin bước vào với một lá thư từ Tản Viên.",

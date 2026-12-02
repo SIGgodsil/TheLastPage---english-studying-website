@@ -5,6 +5,8 @@
   "titleVi": "Bàn tay dưới nước",
   "level": "A2",
   "chatTitle": "Nam 🏊",
+  "scene": { "src": "ma-da/ripples", "alt": "The river is quiet. Small circles move on the water." },
+  "mood": "moon",
   "characters": {
     "nam": {
       "name": "Nam",
@@ -26,11 +28,13 @@
       "ipa": "/ˈæŋkəl/"
     },
     "bank": {
+      "image": "ma-da/word-bank",
       "en": "the land at the side of a river",
       "vi": "bờ sông",
       "ipa": "/bæŋk/"
     },
     "footstep": {
+      "image": "ma-da/word-footstep",
       "en": "the sound of a foot when someone walks",
       "vi": "tiếng bước chân",
       "ipa": "/ˈfʊtstep/"
@@ -173,6 +177,7 @@
     },
     {
       "id": "n7",
+      "image": { "src": "ma-da/window-night", "alt": "A window at night. Wet footsteps on the floor." },
       "type": "narration",
       "text": "A voice [[whispers|whisper]] at the window.",
       "vi": "Một giọng nói thì thầm ngoài cửa sổ."
@@ -194,6 +199,7 @@
     },
     {
       "id": "end",
+      "image": "ma-da/lamp-bank",
       "type": "cliffhanger",
       "from": "grandma",
       "voice": true,

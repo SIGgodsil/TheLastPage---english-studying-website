@@ -4,6 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { loadLastPage, loadPages, loadStories, loadStory } from "@/lib/content";
+import { ogImage } from "@/lib/images";
 import { pageHref } from "@/lib/links";
 import LastPageWriter from "@/components/LastPageWriter";
 
@@ -29,7 +30,9 @@ async function getLastPage(storyId: string) {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { storyId } = await params;
   const data = await getLastPage(storyId);
-  return { title: data ? `The Last Page · ${data.story.title}` : "The Last Page" };
+  if (!data) return { title: "The Last Page" };
+  const og = ogImage(data.story.id);
+  return { title: `The Last Page · ${data.story.title}`, ...(og && { openGraph: { images: [og] } }) };
 }
 
 export default function LastPageRoute({ params }: Props) {

@@ -5,6 +5,8 @@
   "titleVi": "Ngôi nhà của gã nhà giàu",
   "level": "A2",
   "chatTitle": "Ngoc Tam 🌾",
+  "scene": { "src": "mosquito/big-house", "alt": "A big rich house with lanterns at night." },
+  "mood": "lamp",
   "characters": {
     "ngocTam": {
       "name": "Ngoc Tam",
@@ -17,6 +19,7 @@
   },
   "vocab": {
     "silk": {
+      "image": "mosquito/word-silk",
       "en": "soft, shiny, expensive cloth",
       "vi": "lụa",
       "ipa": "/sɪlk/"
@@ -39,6 +42,7 @@
     },
     {
       "id": "n3",
+      "image": { "src": "mosquito/silk", "alt": "Rolls of fine silk on a shelf." },
       "type": "message",
       "from": "ngocTam",
       "text": "She wears [[silk]] clothes and gold rings 💍",
@@ -165,6 +169,7 @@
     },
     {
       "id": "end",
+      "image": "mosquito/table-knife",
       "type": "cliffhanger",
       "from": "ngocTam",
       "text": "“Then give me back my three [[drops|drop]] of [[blood]].”",

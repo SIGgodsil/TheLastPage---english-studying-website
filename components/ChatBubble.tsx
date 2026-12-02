@@ -1,7 +1,10 @@
 "use client";
 
 import { useState, type ReactNode } from "react";
+import type { ImageRef } from "@/lib/schema";
 import Avatar from "./Avatar";
+import { useImages } from "./ImagesContext";
+import StoryImage from "./StoryImage";
 import StoryText from "./StoryText";
 import PatternNote from "./PatternNote";
 import TranslateButton, { NoteButton } from "./TranslateButton";
@@ -20,6 +23,8 @@ type CharacterProps = {
   /** Vietnamese note on the line's sentence pattern, shown on request. */
   note?: string;
   voice?: boolean;
+  /** A photo the character sends with this message, above the text. */
+  photo?: ImageRef;
   /** The cliffhanger line gets a wine-coloured edge. */
   accent?: boolean;
   /** Extra controls under the bubble (e.g. the shadowing button). */
@@ -45,9 +50,11 @@ export default function ChatBubble(props: Props) {
   return <CharacterBubble {...props} />;
 }
 
-function CharacterBubble({ name, emoji, showName, showAvatar, text, vi, note, voice, accent, footer }: CharacterProps) {
+function CharacterBubble({ name, emoji, showName, showAvatar, text, vi, note, voice, photo, accent, footer }: CharacterProps) {
   const [showVi, setShowVi] = useState(false);
   const [showNote, setShowNote] = useState(false);
+  const { get, open } = useImages();
+  const image = get(photo?.src);
   return (
     <div className="pr-10">
       {showName && <p className="eyebrow mb-1.5 ml-11 text-muted">{name}</p>}
@@ -56,8 +63,17 @@ function CharacterBubble({ name, emoji, showName, showAvatar, text, vi, note, vo
         <div
           className={`min-w-0 rounded-[1.25rem] rounded-bl-md border px-4 py-2.5 text-[1.05rem] leading-relaxed shadow-[0_1px_2px_rgb(43_36_32/0.05)] ${
             accent ? "border-wine/50 bg-wine/[0.04]" : "border-line bg-card"
-          }`}
+          } ${image ? "w-full max-w-[22rem]" : ""}`}
         >
+          {image && photo && (
+            <StoryImage
+              image={image}
+              alt={photo.alt}
+              sizes="(max-width: 576px) 75vw, 352px"
+              onOpen={() => open(image, photo.alt)}
+              className="-mx-2.5 mt-[-0.375rem] mb-2.5 w-[calc(100%+1.25rem)] rounded-[0.9rem]"
+            />
+          )}
           {voice && <VoiceNote />}
           <p className={voice ? "text-[0.95rem] italic" : undefined}>
             <StoryText text={text} />

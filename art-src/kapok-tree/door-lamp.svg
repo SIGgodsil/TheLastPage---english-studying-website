@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800">
+<defs>
+  <filter id="soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="18"/></filter>
+  <filter id="softer" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="40"/></filter>
+  <filter id="blur4" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="4"/></filter>
+  <filter id="grain" x="0" y="0" width="100%" height="100%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="76" result="n"/>
+    <feColorMatrix type="saturate" values="0"/>
+  </filter>
+  <radialGradient id="vig" cx="50%" cy="50%" r="75%">
+    <stop offset="55%" stop-color="#000" stop-opacity="0"/>
+    <stop offset="100%" stop-color="#000" stop-opacity="0.28"/>
+  </radialGradient>
+  <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+    <stop offset="0%" stop-color="#fff" stop-opacity="1"/>
+    <stop offset="100%" stop-color="#fff" stop-opacity="0"/>
+  </radialGradient>
+  <radialGradient id="dark" cx="50%" cy="50%" r="50%">
+    <stop offset="0%" stop-color="#000" stop-opacity="1"/>
+    <stop offset="100%" stop-color="#000" stop-opacity="0"/>
+  </radialGradient>
+</defs>
+<rect width="1200" height="800" fill="rgb(26,26,26)"/>
+<rect x="150" y="140" width="900" height="660" fill="rgb(46,46,46)" />
+<path d="M402 111Q622 167 732 160L1568 160Q1678 167 1898 111Q1590 125 1502 20L798 20Q710 125 402 111Z" fill="rgb(10,10,10)"/>
+<path d="M470 800V260L730 260V800Z" fill="rgb(5,5,5)" stroke="rgb(13,13,13)" stroke-width="20.8"/><g><clipPath id="dc470260"><path d="M470 800V260L730 260V800Z"/></clipPath><g clip-path="url(#dc470260)"><rect x="470" y="0" width="260" height="800" fill="rgb(61,61,61)" /><path d="M535 0V800" stroke="rgb(41,41,41)" stroke-width="5.2"/><path d="M600 0V800" stroke="rgb(41,41,41)" stroke-width="5.2"/><path d="M665 0V800" stroke="rgb(41,41,41)" stroke-width="5.2"/></g></g><circle cx="691" cy="557" r="9.1" fill="rgb(13,13,13)"/>
+<rect x="780" y="640" width="140" height="160" fill="rgb(20,20,20)" />
+<ellipse cx="850" cy="541" rx="286" ry="264" fill="url(#glow)" opacity="0.75"/><path d="M822.5 640h55l-6.6 -8.8h-41.8Z" fill="rgb(20,20,20)"/><rect x="845.6" y="590.5" width="8.8" height="41.8" fill="rgb(20,20,20)" /><ellipse cx="850" cy="579.5" rx="24.8" ry="15.4" fill="rgb(20,20,20)"/><path d="M839 567.4Q834.6 535.5 843.4 524.5h13.2Q865.4 535.5 861 567.4Z" fill="rgb(191,191,191)" opacity="0.9"/><path d="M850 494.8Q858.3 513.5 850 523.4Q841.8 513.5 850 494.8Z" fill="rgb(255,255,255)"/>
+<rect x="-10" y="790" width="1220" height="20" fill="rgb(15,15,15)"/>
+<rect width="1200" height="800" filter="url(#grain)" opacity="0.1"/>
+<rect width="1200" height="800" fill="url(#vig)"/>
+</svg>

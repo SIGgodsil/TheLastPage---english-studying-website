@@ -1,0 +1,78 @@
+{
+  "cover": {
+    "file": "cover.svg",
+    "role": "cover"
+  },
+  "village-river": {
+    "file": "village-river.svg",
+    "role": "scene"
+  },
+  "ripples": {
+    "file": "ripples.svg",
+    "role": "scene"
+  },
+  "lamp-bank": {
+    "file": "lamp-bank.svg",
+    "role": "scene"
+  },
+  "under-water": {
+    "file": "under-water.svg",
+    "role": "scene"
+  },
+  "shirt-rock": {
+    "file": "shirt-rock.svg",
+    "role": "photo"
+  },
+  "window-night": {
+    "file": "window-night.svg",
+    "role": "photo"
+  },
+  "slippers": {
+    "file": "slippers.svg",
+    "role": "photo"
+  },
+  "two-boys": {
+    "file": "two-boys.svg",
+    "role": "photo"
+  },
+  "word-river": {
+    "file": "village-river.svg",
+    "role": "word",
+    "crop": [
+      0.3,
+      0.4,
+      0.5,
+      0.6
+    ]
+  },
+  "word-bank": {
+    "file": "lamp-bank.svg",
+    "role": "word",
+    "crop": [
+      0.25,
+      0.25,
+      0.5,
+      0.75
+    ]
+  },
+  "word-footstep": {
+    "file": "window-night.svg",
+    "role": "word",
+    "crop": [
+      0.3,
+      0.33,
+      0.4,
+      0.533
+    ]
+  },
+  "word-slipper": {
+    "file": "slippers.svg",
+    "role": "word",
+    "crop": [
+      0.25,
+      0.17,
+      0.5,
+      0.667
+    ]
+  }
+}

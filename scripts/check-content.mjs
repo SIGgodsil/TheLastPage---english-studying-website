@@ -153,6 +153,44 @@ for (let p = 1; existsSync(join(dir, `page-${p}.json`)); p++) {
 }
 if (pages.length !== 4) err(storyId, `found ${pages.length} pages (need 4)`);
 
+// ---------- Images (docs/TASK-IMAGES.md) ----------
+const ROOT = join(import.meta.dirname, "..");
+const manifest = readJson(join(ROOT, "lib", "image-manifest.json")).images;
+const credits = readJson(join(ROOT, "content", "credits.json"));
+/** Bytes of the largest file of an image, as a phone with a sharp screen loads it. */
+const weight = (key) => {
+  const info = manifest[key];
+  const file = info && join(ROOT, "public", "img", `${key}-${Math.max(...info.widths)}.webp`);
+  return file && existsSync(file) ? readFileSync(file).length : 0;
+};
+const checkKey = (where, key) => {
+  if (!key.startsWith(`${storyId}/`)) err(where, `image "${key}" belongs to another story`);
+  if (!manifest[key]) err(where, `image "${key}" is not built (run npm run images)`);
+  if (!credits[key]) err(where, `image "${key}" has no entry in content/credits.json`);
+};
+pages.forEach((page, i) => {
+  const where = `page-${page.page}`;
+  if (!page.scene) warn(where, "no scene picture");
+  if (!page.mood) warn(where, "no mood");
+  const end = page.nodes.find((n) => n.type === "cliffhanger");
+  const next = pages[i + 1];
+  if (end?.image && next && next.scene?.src !== end.image)
+    warn(where, `cliffhanger image "${end.image}" is not page ${next.page}'s scene, so it will not reveal`);
+  const keys = [
+    page.scene?.src,
+    ...page.nodes.flatMap((n) => ("image" in n && n.image ? [typeof n.image === "string" ? n.image : n.image.src] : [])),
+    ...Object.values(page.vocab).flatMap((v) => (v.image ? [v.image] : [])),
+  ].filter(Boolean);
+  for (const key of keys) checkKey(where, key);
+  // The teaser only uses the inline blur, so the cliffhanger image costs nothing here.
+  const bytes = keys.filter((k) => k !== end?.image).reduce((sum, k) => sum + weight(k), 0);
+  page.imageKB = Math.round(bytes / 1024);
+  if (bytes > 250 * 1024) err(where, `pictures weigh ${page.imageKB} KB (budget 250 KB)`);
+});
+const meta = readJson(join(ROOT, "content", "stories.json")).find((s) => s.id === storyId);
+if (meta?.cover) checkKey("stories.json", meta.cover);
+else warn("stories.json", "no cover picture");
+
 // ---------- Last page ----------
 const lpFile = join(dir, "last-page.json");
 if (!existsSync(lpFile)) err("last-page", "missing");
@@ -178,7 +216,7 @@ console.log(`\n${storyId}`);
 for (const p of pages) {
   const c = (t) => p.nodes.filter((n) => n.type === t).length;
   console.log(
-    `  page-${p.page}  talk ${c("message") + c("narration")} (path ${p.pathTalk.join("–")})  choice ${c("choice")}  shadow ${c("shadow")}  vi ${p.viRatio}  new vocab: ${Object.keys(p.vocab).join(", ") || "—"}`,
+    `  page-${p.page}  talk ${c("message") + c("narration")} (path ${p.pathTalk.join("–")})  choice ${c("choice")}  shadow ${c("shadow")}  vi ${p.viRatio}  images ${p.imageKB ?? 0} KB  new vocab: ${Object.keys(p.vocab).join(", ") || "—"}`,
   );
 }
 if (pages.lastPage) console.log(`  last-page  endings A2 ${pages.lastPage.counts.a2} words, B1 ${pages.lastPage.counts.b1} words`);

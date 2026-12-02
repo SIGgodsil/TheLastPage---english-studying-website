@@ -1,0 +1,92 @@
+{
+  "cover": {
+    "file": "cover.svg",
+    "role": "cover"
+  },
+  "house-rain": {
+    "file": "house-rain.svg",
+    "role": "scene"
+  },
+  "fireside": {
+    "file": "fireside.svg",
+    "role": "scene"
+  },
+  "gate-man": {
+    "file": "gate-man.svg",
+    "role": "scene"
+  },
+  "paw": {
+    "file": "paw.svg",
+    "role": "photo"
+  },
+  "factory": {
+    "file": "factory.svg",
+    "role": "photo"
+  },
+  "money": {
+    "file": "money.svg",
+    "role": "photo"
+  },
+  "candle-smoke": {
+    "file": "candle-smoke.svg",
+    "role": "photo"
+  },
+  "door-lock": {
+    "file": "door-lock.svg",
+    "role": "photo"
+  },
+  "hands-paw": {
+    "file": "pd/pd-greiffenhagen-1.jpg",
+    "role": "scene",
+    "crop": [
+      0,
+      0.02,
+      1,
+      0.6
+    ],
+    "levels": [
+      0.04,
+      0.82
+    ]
+  },
+  "word-paw": {
+    "file": "paw.svg",
+    "role": "word",
+    "crop": [
+      0.3,
+      0.3,
+      0.45,
+      0.6
+    ]
+  },
+  "word-machine": {
+    "file": "factory.svg",
+    "role": "word",
+    "crop": [
+      0.15,
+      0.2,
+      0.6,
+      0.8
+    ]
+  },
+  "word-candle": {
+    "file": "candle-smoke.svg",
+    "role": "word",
+    "crop": [
+      0.25,
+      0.1,
+      0.5,
+      0.67
+    ]
+  },
+  "word-lock": {
+    "file": "door-lock.svg",
+    "role": "word",
+    "crop": [
+      0.3,
+      0,
+      0.4,
+      0.53
+    ]
+  }
+}

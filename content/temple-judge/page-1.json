@@ -5,6 +5,8 @@
   "titleVi": "Ngôi đền bốc cháy",
   "level": "A2",
   "chatTitle": "Van 🔥",
+  "scene": { "src": "temple-judge/old-temple", "alt": "An old temple among tall trees." },
+  "mood": "incense",
   "characters": {
     "van": {
       "name": "Van",
@@ -27,6 +29,7 @@
       "ipa": "/breɪv/"
     },
     "temple": {
+      "image": "temple-judge/word-temple",
       "en": "a building where people pray to gods",
       "vi": "ngôi đền",
       "ipa": "/ˈtempəl/"
@@ -42,6 +45,7 @@
       "ipa": "/ˈenəmi/"
     },
     "burn": {
+      "image": "temple-judge/word-burn",
       "en": "to set fire to something",
       "vi": "đốt cháy",
       "ipa": "/bɝːn/"
@@ -172,6 +176,7 @@
     },
     {
       "id": "n7",
+      "image": { "src": "temple-judge/temple-fire", "alt": "The old temple burns in the night." },
       "type": "message",
       "from": "van",
       "text": "Everyone is watching it [[burn]] 🔥",
@@ -204,6 +209,7 @@
     },
     {
       "id": "end",
+      "image": "temple-judge/old-man-door",
       "type": "cliffhanger",
       "from": "tallMan",
       "voice": true,

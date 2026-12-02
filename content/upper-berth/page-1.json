@@ -5,6 +5,8 @@
   "titleVi": "Buồng 105",
   "level": "A2",
   "chatTitle": "Brisbane 🎩",
+  "scene": { "src": "upper-berth/steamship", "alt": "A big steamship on the grey ocean." },
+  "mood": "water",
   "characters": {
     "brisbane": {
       "name": "Brisbane",
@@ -13,6 +15,7 @@
   },
   "vocab": {
     "ship": {
+      "image": "upper-berth/word-ship",
       "en": "a big boat that travels across the sea",
       "vi": "con tàu",
       "ipa": "/ʃɪp/"
@@ -24,6 +27,7 @@
       "ipaCheck": true
     },
     "cabin": {
+      "image": "upper-berth/word-cabin",
       "en": "a small room where you sleep on a ship",
       "vi": "buồng (trên tàu)",
       "ipa": "/ˈkæbɪn/"
@@ -111,6 +115,7 @@
     },
     {
       "id": "n6",
+      "image": { "src": "upper-berth/bunks", "alt": "A small ship cabin with two beds, one above the other." },
       "type": "message",
       "from": "brisbane",
       "text": "My [[cabin]] has two beds, one above the other.",
@@ -167,6 +172,7 @@
     },
     {
       "id": "end",
+      "image": "upper-berth/porthole-open",
       "type": "cliffhanger",
       "from": "brisbane",
       "text": "And the small round window is wide open.",

@@ -5,6 +5,8 @@
   "titleVi": "Bàn tay lạnh",
   "level": "A2",
   "chatTitle": "Brisbane 🎩",
+  "scene": { "src": "upper-berth/upper-dark", "alt": "The upper bed is dark. Its curtain is half open." },
+  "mood": "fog",
   "characters": {
     "brisbane": {
       "name": "Brisbane",
@@ -61,6 +63,7 @@
     },
     {
       "id": "n5",
+      "image": { "src": "upper-berth/corridor", "alt": "A long, dark corridor. A dark shape is far away." },
       "type": "narration",
       "text": "A dark [[shape]] runs out of the [[cabin]].",
       "vi": "Một bóng đen chạy vụt ra khỏi buồng.",
@@ -178,6 +181,7 @@
     },
     {
       "id": "end",
+      "image": "upper-berth/lamp-cabin",
       "type": "cliffhanger",
       "from": "captain",
       "voice": true,

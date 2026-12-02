@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { cacheLife } from "next/cache";
 import SharedEndingView, { type SharedStory } from "@/components/SharedEndingView";
 import { loadStories } from "@/lib/content";
+import { imageInfo } from "@/lib/images";
 
 // A shared ending, read-only. The ending travels in the URL fragment (#…),
 // which never reaches the server, so this page is the same static page for
@@ -17,7 +18,14 @@ async function getStories(): Promise<SharedStory[]> {
   "use cache";
   cacheLife("max");
   const stories = await loadStories();
-  return stories.map(({ id, title, titleVi, origin, level }) => ({ id, title, titleVi, origin, level }));
+  return stories.map(({ id, title, titleVi, origin, level, cover }) => ({
+    id,
+    title,
+    titleVi,
+    origin,
+    level,
+    ...(imageInfo(cover) && { cover: imageInfo(cover)! }),
+  }));
 }
 
 export default async function SharedPage() {

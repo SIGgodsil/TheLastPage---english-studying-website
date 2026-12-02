@@ -5,6 +5,8 @@
   "titleVi": "Ba giọt máu",
   "level": "A2",
   "chatTitle": "Ngoc Tam 🌾",
+  "scene": { "src": "mosquito/old-man-mountain", "alt": "An old man with a stick on a mountain path." },
+  "mood": "water",
   "characters": {
     "ngocTam": {
       "name": "Ngoc Tam",
@@ -31,6 +33,7 @@
       "ipa": "/blʌd/"
     },
     "market": {
+      "image": "mosquito/word-market",
       "en": "a place where people buy and sell food",
       "vi": "chợ",
       "ipa": "/ˈmɑːrkɪt/"
@@ -140,6 +143,7 @@
     },
     {
       "id": "n8",
+      "image": { "src": "mosquito/merchant-boat", "alt": "A big merchant boat at the busy river market." },
       "type": "message",
       "from": "ngocTam",
       "text": "There's a big boat next to ours. It belongs to a rich merchant.",
@@ -193,6 +197,7 @@
     },
     {
       "id": "end",
+      "image": "mosquito/big-house",
       "type": "cliffhanger",
       "from": "ngocTam",
       "text": "I'm back… My wife and the big boat are gone!",

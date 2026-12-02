@@ -5,6 +5,8 @@
   "titleVi": "Cây cầu",
   "level": "A2",
   "chatTitle": "Ichabod 📚",
+  "scene": { "src": "sleepy-hollow/bridge-church", "alt": "An old bridge by the church under the moon." },
+  "mood": "moon",
   "characters": {
     "ichabod": {
       "name": "Ichabod Crane",

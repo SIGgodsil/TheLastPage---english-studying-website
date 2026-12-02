@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900">
+<defs>
+  <filter id="soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="18"/></filter>
+  <filter id="softer" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="40"/></filter>
+  <filter id="blur4" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="4"/></filter>
+  <filter id="grain" x="0" y="0" width="100%" height="100%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="83" result="n"/>
+    <feColorMatrix type="saturate" values="0"/>
+  </filter>
+  <radialGradient id="vig" cx="50%" cy="50%" r="75%">
+    <stop offset="55%" stop-color="#000" stop-opacity="0"/>
+    <stop offset="100%" stop-color="#000" stop-opacity="0.28"/>
+  </radialGradient>
+  <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+    <stop offset="0%" stop-color="#fff" stop-opacity="1"/>
+    <stop offset="100%" stop-color="#fff" stop-opacity="0"/>
+  </radialGradient>
+  <radialGradient id="dark" cx="50%" cy="50%" r="50%">
+    <stop offset="0%" stop-color="#000" stop-opacity="1"/>
+    <stop offset="100%" stop-color="#000" stop-opacity="0"/>
+  </radialGradient>
+</defs>
+<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="rgb(168,168,168)"/><stop offset="1" stop-color="rgb(217,217,217)"/></linearGradient></defs><rect width="1200" height="900" fill="url(#sky)"/>
+<path d="M-20 1300L-20 400Q7.9 320.5 69.9 302.5Q131.9 326.5 228 391Q309.4 322.9 371.4 304.9Q433.4 328.9 476 386.5Q569.6 343.7 631.6 325.7Q693.6 349.7 724 384.8Q742.4 327.1 804.4 309.1Q866.4 333.1 972 397.8Q1040.9 344.8 1102.9 326.8Q1164.9 350.8 1220 395.2L1220 1300Z" fill="rgb(153,153,153)"/>
+<ellipse cx="600" cy="420" rx="900" ry="70" fill="rgb(255,255,255)" opacity="0.75" filter="url(#softer)"/>
+<rect x="0" y="440" width="1200" height="460" fill="rgb(179,179,179)" />
+<path d="M827.7 450h79.5M263.7 453.2h70.6M102.2 458.5h69.7M864.1 465h61.8M1086.7 472.5h46.5M935.8 480.7h85.5M792.7 489.7h31.1M558.5 499.2h54.5M1075.9 509.4h54.5M906.4 520h94.3M304.3 531.1h31.8M952.2 542.7h50.2M327.1 554.7h42.5M564.1 567.1h134.8M294.6 579.9h38.9M1018.3 593.1h66.4M489.1 606.6h148M326.4 620.5h78.1M260.7 634.7h142.7M866.8 649.2h148.5M613.9 664.1h142.8M779 679.2h50.3M763.3 694.6h117.2M378.2 710.4h151.9M731.3 726.3h31.3M1118.4 742.6h87.4M420.1 759.1h182.1M299 775.9h61.5M1000.4 792.9h81.9M1197.9 810.2h32.6M421.3 827.7h180.4M377.1 845.4h165.2M92.1 863.4h46.9M882 881.6h144.1" stroke="rgb(217,217,217)" stroke-width="1.6" stroke-linecap="round" opacity="0.45"/>
+<path d="M290 610.4Q600 734.4 910 598L860.4 647.6Q600 691 327.2 653.8Z" fill="rgb(20,20,20)"/>
+<path d="M430 615L454 564.6L730 552L712 606.6Z" fill="rgb(77,77,77)"/><path d="M430 615L712 606.6L712 652.8L436 665.4Z" fill="rgb(38,38,38)"/><path d="M712 606.6L730 552L730 598.2L712 652.8Z" fill="rgb(23,23,23)"/>
+<g fill="rgb(15,15,15)"><path d="M809.2 610Q806.8 586 828.4 576.4L826 535.6C826 521.2 835.6 516.4 845.2 515.2L845.2 509.2L854.8 509.2L854.8 515.2C864.4 516.4 874 521.2 874 535.6L871.6 576.4Q893.2 586 890.8 610Z"/><ellipse cx="850" cy="498.4" rx="10.2" ry="12"/></g>
+<path d="M880 520L1000 700" stroke="rgb(20,20,20)" stroke-width="6"/>
+<rect width="1200" height="900" filter="url(#grain)" opacity="0.1"/>
+<rect width="1200" height="900" fill="url(#vig)"/>
+</svg>

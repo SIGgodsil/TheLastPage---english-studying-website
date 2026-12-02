@@ -5,6 +5,8 @@
   "titleVi": "Hai trăm bảng",
   "level": "A2",
   "chatTitle": "The Whites 🏠",
+  "scene": { "src": "monkeys-paw/gate-man", "alt": "A man in a dark suit stands at the garden gate." },
+  "mood": "candle",
   "characters": {
     "mrWhite": { "name": "Mr. White", "emoji": "👨" },
     "mrsWhite": { "name": "Mrs. White", "emoji": "👩" }
@@ -78,6 +80,7 @@
     },
     {
       "id": "n6",
+      "image": { "src": "monkeys-paw/money", "alt": "An envelope and some coins on the table." },
       "type": "message",
       "from": "mrWhite",
       "text": "Two hundred pounds.",
@@ -157,6 +160,7 @@
     },
     {
       "id": "end",
+      "image": "monkeys-paw/hands-paw",
       "type": "cliffhanger",
       "text": "With shaking hands, Mr. White holds up the [[paw]].",
       "vi": "Đôi tay run rẩy, ông White giơ bàn chân khỉ lên.",

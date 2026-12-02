@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900">
+<defs>
+  <filter id="soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="18"/></filter>
+  <filter id="softer" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="40"/></filter>
+  <filter id="blur4" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="4"/></filter>
+  <filter id="grain" x="0" y="0" width="100%" height="100%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="43" result="n"/>
+    <feColorMatrix type="saturate" values="0"/>
+  </filter>
+  <radialGradient id="vig" cx="50%" cy="50%" r="75%">
+    <stop offset="55%" stop-color="#000" stop-opacity="0"/>
+    <stop offset="100%" stop-color="#000" stop-opacity="0.28"/>
+  </radialGradient>
+  <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+    <stop offset="0%" stop-color="#fff" stop-opacity="1"/>
+    <stop offset="100%" stop-color="#fff" stop-opacity="0"/>
+  </radialGradient>
+  <radialGradient id="dark" cx="50%" cy="50%" r="50%">
+    <stop offset="0%" stop-color="#000" stop-opacity="1"/>
+    <stop offset="100%" stop-color="#000" stop-opacity="0"/>
+  </radialGradient>
+</defs>
+<rect width="1200" height="900" fill="rgb(179,179,179)"/>
+<path d="M238.5 0h84.5M170.1 3.8h83.1M868.6 9.9h75.3M315.3 17.5h91.7M157 26.2h73.4M837.6 35.8h71.3M340.1 46.2h97.7M344.4 57.4h84.2M770.4 69.2h58M642.7 81.6h100.5M1038.7 94.6h66.8M1048.4 108.1h45.8M812.7 122.1h58.6M57.7 136.5h107.4M245.4 151.4h77.9M592.9 166.8h37M1001.1 182.6h97.9M236.2 198.8h36.8M586.6 215.3h61.7M790.5 232.2h60.8M664 249.5h133.7M681.5 267.2h47.9M621 285.2h67.3M644.1 303.5h124.3M692.5 322.1h104.4M640.2 341h111.8M596.2 360.3h53M1115.6 379.8h108.5M769.4 399.7h104.7M788.1 419.8h166.2M1101 440.2h33M878.1 460.9h43.9M799 481.8h125.8M1169.8 503h142.7M1085.8 524.5h154.9M278.7 546.2h140.5M1148.6 568.2h50.2M1129.9 590.4h145.8M951.8 612.9h89.8M922.9 635.6h87.1M858 658.5h185.2M83.3 681.7h138.1M668.2 705.1h90.6M641.3 728.7h84.9M585.6 752.5h66.8M983.3 776.6h169.9M685.6 800.8h224.7M1009.5 825.3h37.3M258 850h158.2M822.4 874.9h73.4" stroke="rgb(128,128,128)" stroke-width="1.6" stroke-linecap="round" opacity="0.5"/>
+<path d="M150 860Q105 444 510 340Q1005 314 1068 704L1050 860Z" fill="rgb(61,61,61)"/><path d="M330 470Q600 366 870 444" stroke="rgb(138,138,138)" stroke-width="4" fill="none" opacity="0.5"/>
+<path d="M390 434L516 383.6Q600 425.6 684 383.6L831 455L789 526.4L705 492.8L717.6 610.4Q600 644 474 602L482.4 492.8L411 526.4Z" fill="rgb(87,87,87)" stroke="rgb(13,13,13)" stroke-width="4"/><path d="M600 425.6v189" stroke="rgb(56,56,56)" stroke-width="3"/><path d="M558 623q-4 30 2 50M663 610.4q4 26 -2 44" stroke="rgb(153,153,153)" stroke-width="4" fill="none" opacity="0.7"/>
+<path d="M560 700q-10 60 0 120M680 690q8 50 0 110" stroke="rgb(166,166,166)" stroke-width="5" fill="none" opacity="0.6"/>
+<rect width="1200" height="900" filter="url(#grain)" opacity="0.1"/>
+<rect width="1200" height="900" fill="url(#vig)"/>
+</svg>

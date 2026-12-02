@@ -5,6 +5,8 @@
   "titleVi": "Kỵ sĩ không đầu",
   "level": "A2",
   "chatTitle": "Ichabod 📚",
+  "scene": { "src": "sleepy-hollow/valley", "alt": "A quiet valley with a small church, old trees and mist." },
+  "mood": "fog",
   "characters": {
     "ichabod": {
       "name": "Ichabod Crane",
@@ -13,6 +15,7 @@
   },
   "vocab": {
     "valley": {
+      "image": "sleepy-hollow/word-valley",
       "en": "low land between hills or mountains",
       "vi": "thung lũng",
       "ipa": "/ˈvæli/"
@@ -53,6 +56,7 @@
     },
     {
       "id": "n2",
+      "image": { "src": "sleepy-hollow/school", "alt": "An old drawing: the new teacher in his small school." },
       "type": "message",
       "from": "ichabod",
       "text": "Greetings, my friend! I'm the new teacher here 📚",
@@ -138,6 +142,7 @@
     },
     {
       "id": "n7",
+      "image": { "src": "sleepy-hollow/katrina", "alt": "An old drawing: Ichabod and Katrina sit under a tree." },
       "type": "message",
       "from": "ichabod",
       "text": "Also… I'm in love! Her name is Katrina 😍",
@@ -166,6 +171,7 @@
     },
     {
       "id": "end",
+      "image": "sleepy-hollow/party",
       "type": "cliffhanger",
       "from": "ichabod",
       "text": "Katrina's family [[invited|invite]] me to a big party! 🎉",

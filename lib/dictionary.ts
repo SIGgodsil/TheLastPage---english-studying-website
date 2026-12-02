@@ -6,7 +6,14 @@ import { englishTexts, type Dictionary, type Page } from "./schema.ts";
 import { segments, type Glossary } from "./vocab.ts";
 
 /** What a word sheet shows. `page` is set for story key words: where they were introduced. */
-export type WordInfo = { vi: string; en?: string; ipa?: string; page?: number };
+export type WordInfo = {
+  vi: string;
+  en?: string;
+  ipa?: string;
+  page?: number;
+  /** Image key of a small picture of the word (story key words only). */
+  image?: string;
+};
 
 /** The words one page needs: surface form ("buries", "took care of") → key, and each key's entry. */
 export type PageWords = { forms: Record<string, string>; entries: Record<string, WordInfo> };

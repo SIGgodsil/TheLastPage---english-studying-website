@@ -5,6 +5,8 @@
   "titleVi": "Tiếng gọi trong đêm",
   "level": "A2",
   "chatTitle": "Ngo's friends 🏮",
+  "scene": { "src": "kapok-tree/door-lamp", "alt": "A closed door at night. An oil lamp burns beside it." },
+  "mood": "lamp",
   "characters": {
     "ngo": {
       "name": "Ngo",
@@ -122,6 +124,7 @@
     },
     {
       "id": "n8",
+      "image": { "src": "kapok-tree/open-door", "alt": "The door is open. Outside, there is only dark night." },
       "type": "narration",
       "text": "You wake up. The door is open, and Ngo's bed is empty.",
       "vi": "Bạn tỉnh dậy. Cửa mở toang. Giường của Ngộ trống trơn.",
@@ -174,6 +177,7 @@
     },
     {
       "id": "end",
+      "image": "kapok-tree/kapok-moon",
       "type": "cliffhanger",
       "from": "minh",
       "text": "And he is… dead.",
