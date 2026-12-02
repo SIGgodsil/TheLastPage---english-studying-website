@@ -1,6 +1,7 @@
 // Writing feedback for The Last Page: simple checks that run in the browser,
-// plus suggestions from the free LanguageTool API (through /api/check),
-// merged into one list the learner works through one at a time.
+// learner-grammar rules (lib/learnerGrammar.ts), plus suggestions from the free
+// LanguageTool API (through /api/check), merged into one list the learner works
+// through one at a time.
 
 import { ENDING_TARGET, tokens, usedWords, wordCount } from "./ending.ts";
 
@@ -17,6 +18,8 @@ export type Fix = {
   replacements: string[];
   /** LanguageTool's explanation, in English. */
   detail?: string;
+  /** A short explanation in Vietnamese, shown instead of `detail` when present. */
+  hint?: string;
   /** A few characters around the flagged text, to find it again after edits. */
   before: string;
   after: string;
@@ -29,6 +32,18 @@ function around(text: string, offset: number, length: number): Pick<Fix, "before
     before: text.slice(Math.max(0, offset - CONTEXT_CHARS), offset),
     after: text.slice(offset + length, offset + length + CONTEXT_CHARS),
   };
+}
+
+/** A fix for `flagged` at `offset` in `text`. */
+export function makeFix(
+  text: string,
+  kind: FixKind,
+  offset: number,
+  flagged: string,
+  replacements: string[],
+  hint?: string,
+): Fix {
+  return { kind, offset, length: flagged.length, flagged, replacements, hint, ...around(text, offset, flagged.length) };
 }
 
 /** One LanguageTool match, as /api/check returns it. */
@@ -88,8 +103,41 @@ export function localFixes(text: string): Fix[] {
   return fixes.sort((a, b) => a.offset - b.offset);
 }
 
+/** LanguageTool rules that mislead an A2 learner more than they help ("I very sad" → "said"). */
+const NOISY_RULES = new Set(["SAID_SAD"]);
+
+/** Grammar rules LanguageTool files elsewhere, e.g. "a old" under MISC as a misspelling. */
+const GRAMMAR_RULES = new Set(["EN_A_VS_AN"]);
+
+/**
+ * Vietnamese explanations for the LanguageTool rules an A2–B1 learner meets
+ * most, so the learner learns the rule, not just the fix. Rules not listed
+ * keep LanguageTool's English message.
+ */
+const RULE_HINTS: Array<[RegExp, string]> = [
+  [/^(HE_VERB_AGR|NON3PRS_VERB|SINGULAR_VERB_AFTER_THIS|THIS_NNS_VB|SUBJECT_VERB_AGREEMENT.*)$/, "Động từ cần hợp với chủ ngữ: he, she, it (hoặc một người, một vật) đi với động từ thêm -s/-es (goes, has, walks); I, you, we, they thì giữ nguyên (go, have, walk)."],
+  [/^(PERS_PRONOUN_AGREEMENT.*|BE_VBP_IN|IS_VBZ)$/, "Chọn đúng dạng của “to be”: I am / was; he, she, it is / was; you, we, they are / were."],
+  [/^(MD_BASEFORM|TO_AFTER_MODAL_VERBS|MODAL_OF|MD_VBD|CAN_MAY_ED)$/, "Sau will, would, can, could, must, should…, động từ giữ nguyên mẫu: không thêm “to”, “-ed” hay “-s” (can help, would wish)."],
+  [/^(DID_BASEFORM|DOES_NOT_VBZ|DONT_BASEFORM|DO_VBZ)$/, "Sau do / does / did (và don’t, didn’t), động từ giữ nguyên mẫu: didn’t go, doesn’t like."],
+  [/^EN_A_VS_AN$/, "Dùng “an” trước từ bắt đầu bằng âm nguyên âm (an old book, an hour), “a” trước âm phụ âm (a book, a university)."],
+  [/^(THERE_S_MANY|THERE_IS_PLURAL.*|THERE_RE_MANY)$/, "Với danh từ số nhiều (many trees, two books), dùng “There are”, không dùng “There is”."],
+  [/^I_AM_VB$/, "agree, like, want, know… đã là động từ, nên không cần am / is / are phía trước: I agree."],
+  [/^(HAVE_PART_AGREEMENT|BEEN_PART_AGREEMENT|HAVE_VBD|PRP_HAVE_VB)$/, "Sau have / has / had / been, dùng quá khứ phân từ (cột 3): gone, seen, scared."],
+  [/^(PRP_RB_JJ|PRP_JJ|MISSING_VERB.*)$/, "Câu tiếng Anh cần động từ: trước tính từ phải có am / is / are (hoặc was / were): She is very kind."],
+  [/^(A_PLURAL|A_NNS|NUM_SINGULAR_NOUN|CD_NN|MANY_NN)$/, "Sau số đếm từ 2 trở lên hoặc many, danh từ cần ở dạng số nhiều: two days, many trees."],
+  [/^(MUCH_COUNTABLE|MANY_UNCOUNTABLE)$/, "Dùng “many” với danh từ đếm được (many books), “much” với danh từ không đếm được (much water)."],
+  [/^EN_CONTRACTION_SPELLING$/, "Dạng viết tắt cần dấu nháy: don’t, can’t, I’m."],
+];
+
+/** The Vietnamese explanation for a LanguageTool rule, if there is one. */
+export function ruleHint(ruleId: string): string | undefined {
+  return RULE_HINTS.find(([pattern]) => pattern.test(ruleId))?.[1];
+}
+
 /** Which kind of fix a LanguageTool match is, or null for matches not worth showing an A2–B1 learner. */
 function kindOf(match: CheckMatch): FixKind | null {
+  if (NOISY_RULES.has(match.ruleId)) return null;
+  if (GRAMMAR_RULES.has(match.ruleId)) return "grammar";
   if (/UPPERCASE|LOWERCASE/.test(match.ruleId)) return "capital"; // e.g. I_LOWERCASE is filed under TYPOS
   if (match.issueType === "duplication") return "repeat";
   switch (match.category) {
@@ -160,18 +208,19 @@ export function languageToolFixes(text: string, matches: CheckMatch[], knownWord
       flagged,
       replacements: match.replacements.filter((r) => r !== flagged).slice(0, 3),
       detail: match.message,
+      hint: ruleHint(match.ruleId),
       ...around(text, match.offset, match.length),
     });
   }
   return fixes;
 }
 
-/** Both lists in text order. Where two fixes overlap, the one from `first` wins. */
-export function mergeFixes(first: Fix[], second: Fix[]): Fix[] {
+/** All lists in text order. Where two fixes overlap, the one from the earlier list wins. */
+export function mergeFixes(...lists: Fix[][]): Fix[] {
   const overlaps = (a: Fix, b: Fix) =>
     a.offset < b.offset + Math.max(1, b.length) && b.offset < a.offset + Math.max(1, a.length);
-  const kept = [...first];
-  for (const fix of second) {
+  const kept: Fix[] = [];
+  for (const fix of lists.flat()) {
     if (!kept.some((k) => overlaps(k, fix))) kept.push(fix);
   }
   return kept.sort((a, b) => a.offset - b.offset);

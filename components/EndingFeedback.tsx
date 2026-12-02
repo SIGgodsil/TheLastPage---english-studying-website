@@ -14,6 +14,7 @@ import {
   type Fix,
   type Strengths,
 } from "@/lib/feedback";
+import { learnerFixes } from "@/lib/learnerGrammar";
 import { CHECK_NOTE, fixMessage, noteMessage, OFFLINE_NOTE, praiseLines, type NoteKind } from "./endingCopy";
 
 type Props = {
@@ -55,8 +56,9 @@ export default function EndingFeedback({ text, pattern, bank, knownWords, onChan
   const check = async () => {
     const snapshot = text;
     setReview({ status: "checking" });
-    const matches = await fetchLanguageCheck(snapshot);
-    const fixes = mergeFixes(localFixes(snapshot), matches ? languageToolFixes(snapshot, matches, knownWords) : []);
+    const [matches, learner] = await Promise.all([fetchLanguageCheck(snapshot), learnerFixes(snapshot)]);
+    // Local checks first, then the learner rules (they explain the mistake in Vietnamese), then LanguageTool.
+    const fixes = mergeFixes(localFixes(snapshot), learner, matches ? languageToolFixes(snapshot, matches, knownWords) : []);
     const found = strengths(snapshot, bank, pattern);
     const notes: NoteKind[] = [];
     if (found.count < ENDING_TARGET.min) notes.push("length");
@@ -185,10 +187,14 @@ function FixCard({
     <div className="mt-1 flex flex-col gap-2">
       <p className="leading-relaxed">{fixMessage(fix.kind, fix.flagged)}</p>
       <Context text={text} offset={at} length={fix.length} />
-      {fix.detail && (
-        <p lang="en" className="text-sm text-muted italic">
-          {fix.detail}
-        </p>
+      {fix.hint ? (
+        <p className="text-sm leading-relaxed text-muted italic">{fix.hint}</p>
+      ) : (
+        fix.detail && (
+          <p lang="en" className="text-sm text-muted italic">
+            {fix.detail}
+          </p>
+        )
       )}
       <div className="flex flex-wrap gap-2">
         {fix.replacements.map((r) => (
